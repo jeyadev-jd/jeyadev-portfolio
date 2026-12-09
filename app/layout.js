@@ -67,19 +67,19 @@ export const metadata = {
   },
   icons: {
     icon: [
-      { url: '/brand/jd-logo.svg?v=3', type: 'image/svg+xml' },
-      { url: '/favicons/favicon-16x16.png?v=3', sizes: '16x16', type: 'image/png' },
-      { url: '/favicons/favicon-32x32.png?v=3', sizes: '32x32', type: 'image/png' },
-      { url: '/favicons/favicon-48x48.png?v=3', sizes: '48x48', type: 'image/png' },
-      { url: '/favicons/favicon.ico?v=3', sizes: 'any' },
+      { url: '/brand/jd-favicon.svg?v=4', type: 'image/svg+xml' },
+      { url: '/favicons/favicon-16x16.png?v=4', sizes: '16x16', type: 'image/png' },
+      { url: '/favicons/favicon-32x32.png?v=4', sizes: '32x32', type: 'image/png' },
+      { url: '/favicons/favicon-48x48.png?v=4', sizes: '48x48', type: 'image/png' },
+      { url: '/favicons/favicon.ico?v=4', sizes: 'any' },
     ],
     apple: [
-      { url: '/favicons/apple-touch-icon.png?v=3' },
-      { url: '/favicons/apple-touch-icon-180x180.png?v=3', sizes: '180x180', type: 'image/png' },
+      { url: '/favicons/apple-touch-icon.png?v=4' },
+      { url: '/favicons/apple-touch-icon-180x180.png?v=4', sizes: '180x180', type: 'image/png' },
     ],
     other: [
-      { rel: 'icon', url: '/favicons/android-chrome-192x192.png?v=3', sizes: '192x192', type: 'image/png' },
-      { rel: 'icon', url: '/favicons/android-chrome-512x512.png?v=3', sizes: '512x512', type: 'image/png' },
+      { rel: 'icon', url: '/favicons/android-chrome-192x192.png?v=4', sizes: '192x192', type: 'image/png' },
+      { rel: 'icon', url: '/favicons/android-chrome-512x512.png?v=4', sizes: '512x512', type: 'image/png' },
     ],
   },
   manifest: '/favicons/manifest.webmanifest',
