@@ -1,22 +1,30 @@
 {
-  "site": {
-    "tagline": "Portfolio 2026"
-  },
-  "hero": {
-    "taglineHighlight": "experiences",
-    "freelanceNote": "Available for freelance & full-time opportunities.",
-    "availableLabel": "Available for work",
-    "pills": ["AI Architect", "Full Stack Engineer", "MERN Stack"],
-    "specialistStat": { "value": "AI + Full Stack", "label": "Specialist" }
-  },
-  "interstitial": {
-    "availabilityLabel": "Availability",
-    "basedInLabel": "Based in",
-    "statLabels": ["Years\nexperience", "Projects\ndelivered", "Companies\nworked at"]
-  },
-  "footer": {
-    "eyebrow": "Available for collaborations",
-    "ctaLines": ["Crafting modern", "digital products", "that feel"],
-    "ctaAccent": "alive."
-  }
+  "statement": "I'm Jeyadev, an AI engineer and full-stack developer in Chennai. I turn machine learning research into products people can use: scam detectors, air quality forecasts, offline RAG and production web apps.",
+  "services": [
+    {
+      "icon": "brain",
+      "title": "Machine learning & forecasting",
+      "text": "Forecasting and risk models with XGBoost, LightGBM, Prophet and PyTorch, from feature engineering to calibrated, explainable predictions.",
+      "tags": ["XGBoost", "PyTorch", "Time series"]
+    },
+    {
+      "icon": "eye",
+      "title": "Computer vision",
+      "text": "Detection and classification pipelines: number plate recognition with YOLOv4, scene classification with transfer learning and Grad-CAM.",
+      "tags": ["YOLO", "CNNs", "OpenCV"]
+    },
+    {
+      "icon": "rag",
+      "title": "RAG & LLM applications",
+      "text": "Retrieval-augmented generation that runs offline or in the cloud, with FAISS search, cited answers and local models through llama.cpp.",
+      "tags": ["FAISS", "llama.cpp", "Gemini"]
+    },
+    {
+      "icon": "code",
+      "title": "Full-stack product",
+      "text": "Production Next.js and MERN apps end to end: UI, auth, APIs, databases and deployment on Cloudflare and Vercel.",
+      "tags": ["Next.js", "FastAPI", "MongoDB"]
+    }
+  ],
+  "featured": ["scamshield", "sret-rag", "absorbai", "pollumap-v3", "phys-trust-lite"]
 }

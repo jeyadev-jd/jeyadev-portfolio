@@ -1,5 +1,8 @@
 import { Inter, Lora } from "next/font/google";
+import "lenis/dist/lenis.css";
 import "./globals.css";
+import { ViewTransition } from "react";
+import { ReactLenis } from "lenis/react";
 import { SITE_URL } from '@/lib/siteConfig';
 import profile from "@/data/profile.json";
 import { projects } from '@/lib/projects';
@@ -64,18 +67,18 @@ export const metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicons/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/favicons/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/favicons/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
-      { url: '/favicons/favicon.ico', sizes: 'any' },
+      { url: '/favicons/favicon-16x16.png?v=2', sizes: '16x16', type: 'image/png' },
+      { url: '/favicons/favicon-32x32.png?v=2', sizes: '32x32', type: 'image/png' },
+      { url: '/favicons/favicon-48x48.png?v=2', sizes: '48x48', type: 'image/png' },
+      { url: '/favicons/favicon.ico?v=2', sizes: 'any' },
     ],
     apple: [
-      { url: '/favicons/apple-touch-icon.png' },
-      { url: '/favicons/apple-touch-icon-180x180.png', sizes: '180x180', type: 'image/png' },
+      { url: '/favicons/apple-touch-icon.png?v=2' },
+      { url: '/favicons/apple-touch-icon-180x180.png?v=2', sizes: '180x180', type: 'image/png' },
     ],
     other: [
-      { rel: 'icon', url: '/favicons/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
-      { rel: 'icon', url: '/favicons/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' },
+      { rel: 'icon', url: '/favicons/android-chrome-192x192.png?v=2', sizes: '192x192', type: 'image/png' },
+      { rel: 'icon', url: '/favicons/android-chrome-512x512.png?v=2', sizes: '512x512', type: 'image/png' },
     ],
   },
   manifest: '/favicons/manifest.webmanifest',
@@ -175,7 +178,12 @@ export default function RootLayout({ children }) {
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <ReactLenis root options={{ lerp: 0.09, anchors: { offset: -80 } }} />
+        <a href="#main" className="skip">Skip to content</a>
+        <div className="progress" aria-hidden="true" />
+        <ViewTransition>{children}</ViewTransition>
+      </body>
     </html>
   );
 }

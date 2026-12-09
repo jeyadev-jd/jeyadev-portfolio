@@ -100,7 +100,7 @@ export default function BlogPage() {
               <Link href={`/writing/${a.slug}`} className={styles.card}>
                 {project && (
                   <div className={styles.cardImg}>
-                    <Image src={`${project.image}?v=${project.imgVersion ?? 1}`} alt={project.title} fill sizes="(max-width: 767px) 100vw, 33vw" quality={75} />
+                    <Image src={project.image} alt={project.title} fill sizes="(max-width: 767px) 100vw, 33vw" quality={75} />
                   </div>
                 )}
                 <div className={styles.cardBody}>

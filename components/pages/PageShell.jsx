@@ -10,7 +10,7 @@ import styles from '@/styles/pages/Content.module.css'
 export default function PageShell({ children, breadcrumbs = [] }) {
   return (
     <>
-      <SiteNav />
+      <SiteNav name={profile.name.full} />
       <main className={styles.page}>
         {breadcrumbs.length > 0 && (
           <nav aria-label="Breadcrumb" className={styles.breadcrumbs}>

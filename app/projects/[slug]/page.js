@@ -100,7 +100,7 @@ export default async function ProjectPage({ params }) {
 
         <div className={styles.hero}>
           <Image
-            src={`${p.image}?v=${p.imgVersion ?? 1}`}
+            src={p.image}
             alt={`${p.title}: ${p.subtitle}`}
             fill
             priority
@@ -159,7 +159,7 @@ export default async function ProjectPage({ params }) {
               <li key={o.id}>
                 <Link href={`/projects/${o.slug}`} className={styles.card}>
                   <div className={styles.cardImg}>
-                    <Image src={`${o.image}?v=${o.imgVersion ?? 1}`} alt={`${o.title} screenshot`} fill sizes="(min-width: 700px) 33vw, 100vw" />
+                    <Image src={o.image} alt={`${o.title} screenshot`} fill sizes="(min-width: 700px) 33vw, 100vw" />
                   </div>
                   <div className={styles.cardBody}>
                     <h3 className={styles.cardTitle}>{o.title}</h3>

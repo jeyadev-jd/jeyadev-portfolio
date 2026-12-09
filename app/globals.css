@@ -1,29 +1,20 @@
 :root {
   --bg: #ffffff;
-  --surface: #f3f3f6;
-  --surface-2: #ececf0;
-  --line: rgba(17, 17, 17, 0.1);
-  --ink: #111111;
-  --ink-soft: #5b5b66;
-  --ink-mute: #8c8c96;
-  --radius: 28px;
+  --surface: #f3f3f5;
+  --surface-2: #e9e9ed;
+  --line: rgba(17, 17, 17, 0.09);
+  --ink: #0f0f10;
+  --ink-soft: #55555f;
+  --ink-mute: #8b8b95;
+  --radius: 32px;
   --maxw: 1240px;
   --gutter: clamp(1rem, 4vw, 3rem);
-
-  /* legacy tokens used by styles/pages/Content.module.css */
-  --surface-amber: #ffffff;
-  --surface-white: #f3f3f6;
-  --accent: #111111;
-  --accent-hover: #5b5b66;
-  --text-primary: var(--ink);
-  --text-muted: var(--ink-soft);
-  --text-body: clamp(0.95rem, 1.2vw, 1.05rem);
-  --text-small: 0.72rem;
-  --font-baloo: var(--font-serif);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
@@ -31,9 +22,67 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+/* Subtle diagonal grain, like the reference, so white never looks flat. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(135deg, rgba(0,0,0,0.018) 0 1px, transparent 1px 7px);
 }
 a { color: inherit; text-decoration: none; }
-img { max-width: 100%; display: block; }
-h1, h2, h3 { font-family: var(--font-serif), Georgia, serif; line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; } }
+img, svg { max-width: 100%; display: block; }
+h1, h2, h3 { font-family: var(--font-serif), Georgia, serif; line-height: 1.08; letter-spacing: -0.025em; margin: 0; font-weight: 600; text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--ink); color: #fff; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
+
+.skip {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--ink); color: #fff; padding: .6rem 1rem; border-radius: 10px;
+  transition: top .2s var(--ease);
+}
+.skip:focus { top: 1rem; }
+
+/* ─── Motion ──────────────────────────────────────────── */
+
+/* Reading progress, driven by the page scroll itself (no JS). */
+.progress {
+  position: fixed; inset: 0 0 auto; height: 2px; z-index: 60;
+  background: var(--ink); transform-origin: 0 50%; transform: scaleX(0);
+  pointer-events: none;
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(110%); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes grow { to { transform: scaleX(1); } }
+
+/* Entrance on load: stagger with --d (in steps of 80ms). */
+.enter { animation: rise .9s var(--ease) both; animation-delay: calc(var(--d, 0) * 80ms + 80ms); }
+
+/* Scroll reveal: elements rise as they enter the viewport. */
+@supports (animation-timeline: view()) {
+  .progress { animation: grow linear both; animation-timeline: scroll(root); }
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+}
+
+/* Page-to-page crossfade with a short lift (React <ViewTransition>). */
+::view-transition-old(root) { animation: 220ms var(--ease) both vt-out; }
+::view-transition-new(root) { animation: 420ms var(--ease) both vt-in; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+}

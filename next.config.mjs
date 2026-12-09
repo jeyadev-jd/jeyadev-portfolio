@@ -4,7 +4,6 @@ const nextConfig = {
   images: {
     minimumCacheTTL: 31536000,
     qualities: [75, 80, 95, 100],
-    localPatterns: [{ pathname: '/assets/**' }, { pathname: '/brand/**' }],
   },
 };
 

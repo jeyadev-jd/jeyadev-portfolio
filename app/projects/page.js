@@ -79,7 +79,7 @@ export default function ProjectsPage() {
                 <Link href={`/projects/${p.slug}`} className={styles.card}>
                   <div className={styles.cardImg}>
                     <Image
-                      src={`${p.image}?v=${p.imgVersion ?? 1}`}
+                      src={p.image}
                       alt={`${p.title} screenshot`}
                       fill
                       sizes="(min-width: 1152px) 360px, (min-width: 700px) 45vw, 100vw"
