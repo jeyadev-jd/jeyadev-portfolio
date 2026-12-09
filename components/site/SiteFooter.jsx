@@ -64,6 +64,10 @@ export default function SiteFooter() {
         </div>
       </div>
 
+      <div className={styles.wordmark} aria-hidden="true">
+        <span>{profile.name.first}</span>
+      </div>
+
       <div className={styles.base}>
         <span>© {new Date().getFullYear()} {profile.name.full}.</span>
         <a href="#main" className={styles.top}><ArrowUp size={16} aria-hidden="true" /> Back to top</a>
