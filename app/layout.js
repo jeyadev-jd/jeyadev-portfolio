@@ -3,6 +3,7 @@ import "lenis/dist/lenis.css";
 import "./globals.css";
 import { ViewTransition } from "react";
 import { ReactLenis } from "lenis/react";
+import MobileDock from "@/components/site/MobileDock";
 import { SITE_URL } from '@/lib/siteConfig';
 import profile from "@/data/profile.json";
 import { projects } from '@/lib/projects';
@@ -184,6 +185,7 @@ export default function RootLayout({ children }) {
         <a href="#main" className="skip">Skip to content</a>
         <div className="progress" aria-hidden="true" />
         <ViewTransition>{children}</ViewTransition>
+        <MobileDock />
       </body>
     </html>
   );

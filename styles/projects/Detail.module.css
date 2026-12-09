@@ -2,6 +2,7 @@
 @keyframes reveal { from { opacity: 0; transform: translateY(60px) scale(.97); } to { opacity: 1; transform: none; } }
 
 /* ─── Header ─── */
+.article { display: block; }
 .top { display: grid; grid-template-columns: 1fr 340px; gap: clamp(2rem, 5vw, 4rem); align-items: end; }
 .intro > * { animation: rise .9s var(--ease) both; }
 .intro > :nth-child(2) { animation-delay: .06s; }
@@ -114,4 +115,18 @@
 }
 @media (hover: none) {
   .pagerLink:hover { background: none; color: inherit; transform: none; }
+}
+@media (max-width: 640px) {
+  /* Screenshot first, like an app's cover image; details follow. */
+  .article { display: flex; flex-direction: column; }
+  .frame { order: -1; margin: 0 0 1.6rem; }
+  .shot { aspect-ratio: 16 / 11; }
+  .top { gap: 1.4rem; }
+  .desc { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+  .sideStack { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -1.1rem; padding-right: 1.1rem; }
+  .sideStack span { flex: none; }
+  .impact { margin-top: 1.6rem; }
+}
+@media (hover: none) {
+  .btn:active, .btnGhost:active, .pagerLink:active, .related a:active { transform: scale(.97); }
 }

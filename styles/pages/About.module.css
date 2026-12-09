@@ -111,3 +111,22 @@
   .live a:hover { background: var(--surface); color: inherit; transform: none; }
   .live a:hover span { color: var(--ink-soft); }
 }
+@media (max-width: 640px) {
+  .hero { gap: 0; }
+  .portrait {
+    max-width: none; width: calc(100% + 2 * var(--gutter)); margin: 0 calc(-1 * var(--gutter));
+    aspect-ratio: 1 / 1; border-radius: 0; box-shadow: none; background: linear-gradient(180deg, #e6e6ea, #f4f4f6);
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent);
+  }
+  .heroText { margin-top: -70px; position: relative; }
+  .stats > div + div { border-left: 1px solid var(--line); padding-left: .8rem; }
+  .stats { padding-top: 1rem; border-top: 1px solid var(--line); }
+  .focus {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); padding: .2rem var(--gutter) .6rem; scroll-padding-inline: var(--gutter);
+  }
+  .focus li { flex: 0 0 70%; scroll-snap-align: start; }
+}
+@media (hover: none) {
+  .btn:active, .btnGhost:active, .live a:active, .skills li:active { transform: scale(.97); }
+}

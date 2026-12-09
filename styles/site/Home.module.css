@@ -292,3 +292,62 @@
 @media (max-width: 640px) {
   .workTech li:nth-child(n + 4) { display: none; }
 }
+
+/* ═══ Phones: cover hero + swipe rows ═══ */
+@media (max-width: 640px) {
+  /* Cover-style hero: portrait fills the top, headline rises over its fade. */
+  .heroCard { display: flex; flex-direction: column; background: linear-gradient(180deg, #e9e9ed 0%, #f3f3f5 55%, #f6f6f8 100%); }
+  .heroImg {
+    order: -1; z-index: 0; max-width: none; width: 100%; height: 380px; margin: 0; overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 98%); mask-image: linear-gradient(180deg, #000 62%, transparent 98%);
+  }
+  .heroImg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
+  .heroText { position: static; margin-top: -96px; padding: 0 1.25rem 1.4rem; }
+  .heroText > * { position: relative; }
+  .status { position: absolute; top: 1rem; left: 1rem; z-index: 3; margin: 0; background: rgba(255,255,255,.92); }
+  .heroTitle { font-size: clamp(2.5rem, 12vw, 3.1rem); }
+  .lead { margin: .9rem 0 1.3rem; }
+  .stats { gap: 0; margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+  .stats > div + div { border-left: 1px solid var(--line); padding-left: .9rem; }
+  .glass { display: none; }
+
+  /* Horizontal swipe rows with snap; the next card peeks in to invite a swipe. */
+  .services, .stack, .awards, .articles {
+    display: flex; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+    gap: .75rem; margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter));
+    padding: .3rem var(--gutter) 1.2rem; scrollbar-width: none;
+  }
+  .services::-webkit-scrollbar, .stack::-webkit-scrollbar, .awards::-webkit-scrollbar, .articles::-webkit-scrollbar { display: none; }
+  .services > li, .stack > li, .awards > li, .articles > a { flex: 0 0 84%; scroll-snap-align: start; }
+  .stackItem { position: relative; top: auto; }
+  .workCard { height: 100%; grid-template-rows: auto 1fr; }
+  .workText > p:not(.workSub) { display: block; font-size: .88rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .workImg { aspect-ratio: 4 / 3; }
+  .service { display: flex; min-height: 300px; }
+  .service h3 { margin-top: 1.6rem; }
+  .serviceNo { display: block; }
+  .awards li, .article { height: 100%; }
+
+  /* Small "swipe" cue under each row heading. */
+  .head:has(+ .services) h2::after, .head:has(+ .awards) h2::after, .headRow:has(+ .stack) h2::after, .headRow:has(+ .articles) h2::after {
+    content: 'Swipe →'; display: block; margin-top: .6rem;
+    font-family: var(--font-sans); font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-mute);
+    animation: nudge 2.4s var(--ease-in-out) infinite;
+  }
+}
+@keyframes nudge { 0%, 100% { transform: none; } 50% { transform: translateX(6px); } }
+
+/* Pressed state on touch: cards and buttons give way under the finger. */
+@media (hover: none) {
+  .btnDark, .btnLight, .btnWhite, .btnGhostLight, .workCard, .service, .awards li, .article, .facts > div { transition: transform .2s var(--ease); }
+  .btnDark:active, .btnLight:active, .btnWhite:active, .btnGhostLight:active { transform: scale(.96); }
+  .workCard:active, .service:active, .awards li:active, .article:active, .facts > div:active { transform: scale(.98); }
+}
+@media (max-width: 640px) {
+  .service { min-height: 0; }
+  .service h3 { margin-top: .8rem; }
+  .serviceIcon { margin-bottom: 0; }
+  .heroImg { height: 400px; }
+  .heroImg img { object-position: 50% 0; }
+}

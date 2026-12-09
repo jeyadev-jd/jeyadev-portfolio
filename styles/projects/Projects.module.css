@@ -120,3 +120,19 @@
   .card:hover .media img { transform: none; }
   .go { display: none; }
 }
+
+@media (max-width: 640px) {
+  .spotGrid {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+    margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); padding: .3rem var(--gutter) 1rem;
+    scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .spotGrid::-webkit-scrollbar { display: none; }
+  .spotGrid > li { flex: 0 0 86%; scroll-snap-align: start; }
+  .card[data-size='wide'] .media { aspect-ratio: 16 / 10; }
+  .card[data-size='wide'] .body h3 { font-size: 1.5rem; }
+}
+@media (hover: none) {
+  .card { transition: transform .2s var(--ease); }
+  .card:active { transform: scale(.98); }
+}
