@@ -17,15 +17,20 @@ export default {
     const cacheable = request.method === 'GET' && !url.pathname.startsWith('/_next/') &&
       !request.headers.has('rsc') && !request.headers.get('cookie')?.includes('__prerender_bypass')
     const cache = caches.default
+    // Cache key includes this deployment's version id, so each deploy starts with a
+    // clean cache and pages cached by older deploys (or the old Worker) are never served.
+    const keyUrl = new URL(url)
+    keyUrl.searchParams.set('__v', env.CF_VERSION_METADATA?.id ?? 'dev')
+    const key = new Request(keyUrl.toString(), { method: 'GET' })
     if (cacheable) {
-      const hit = await cache.match(request)
+      const hit = await cache.match(key)
       if (hit) return hit
     }
     const res = await handler.fetch(request, env, ctx)
     if (cacheable && res.status === 200 && res.headers.get('x-nextjs-cache') === 'HIT' && !res.headers.has('set-cookie')) {
       const out = new Response(res.body, res)
       out.headers.set('Cache-Control', 'public, max-age=0, s-maxage=600')
-      ctx.waitUntil(cache.put(request, out.clone()))
+      ctx.waitUntil(cache.put(key, out.clone()))
       return out
     }
     if (res.ok && url.pathname === '/_next/image') {
