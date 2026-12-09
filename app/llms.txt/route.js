@@ -5,6 +5,7 @@ import { articles } from '@/lib/articles'
 import { videos, CHANNEL_URL } from '@/lib/videos'
 import { highlights } from '@/lib/highlights'
 import { posts, certifications, postUrl } from '@/lib/linkedin'
+import faq from '@/data/faq.json'
 
 // Plain-text summary for AI assistants and LLM crawlers (llmstxt.org).
 // Built from profile.json so it never drifts from the site.
@@ -44,6 +45,10 @@ export function GET() {
     '',
     `- [Blog](${SITE_URL}/blog): articles, LinkedIn posts and project videos in one place`,
     ...articles.map((a) => `- [${a.title}](${SITE_URL}/writing/${a.slug}): ${a.description}`),
+    '',
+    '## Quick answers',
+    '',
+    ...faq.map((f) => `- ${f.q} ${f.a}`),
     '',
     '## Highlights',
     '',

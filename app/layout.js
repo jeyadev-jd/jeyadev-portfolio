@@ -6,7 +6,6 @@ import { ReactLenis } from "lenis/react";
 import MobileDock from "@/components/site/MobileDock";
 import { SITE_URL } from '@/lib/siteConfig';
 import profile from "@/data/profile.json";
-import { projects } from '@/lib/projects';
 
 const inter = Inter({ variable: "--font-sans", subsets: ["latin"], display: "swap" });
 const lora = Lora({ variable: "--font-serif", subsets: ["latin"], weight: ["500", "600", "700"], display: "swap" });
@@ -86,6 +85,8 @@ export const metadata = {
   manifest: '/favicons/manifest.webmanifest',
 };
 
+// Site-wide: who runs the site. Page-specific graphs (ProfilePage, project list)
+// live on the pages they describe.
 const personSchema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -97,15 +98,6 @@ const personSchema = {
       description: profile.description,
       inLanguage: 'en',
       publisher: { '@id': `${SITE_URL}/#person` },
-    },
-    {
-      '@type': 'ProfilePage',
-      '@id': `${SITE_URL}/#profilepage`,
-      url: SITE_URL,
-      name: titleLine,
-      isPartOf: { '@id': `${SITE_URL}/#website` },
-      mainEntity: { '@id': `${SITE_URL}/#person` },
-      primaryImageOfPage: { '@id': `${SITE_URL}/#photo` },
     },
     {
       '@type': 'Person',
@@ -147,27 +139,6 @@ const personSchema = {
         'https://www.youtube.com/@jeyadev_r',
       ],
       award: ['2nd place, Research Day 2025 (air quality forecasting and reporting system)', 'Rank 193, PromptWars Virtual Challenge'],
-    },
-    {
-      '@type': 'ItemList',
-      '@id': `${SITE_URL}/#projects`,
-      name: `Projects by ${fullName}`,
-      numberOfItems: projects.length,
-      itemListElement: projects.map((proj, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        item: {
-          '@type': 'CreativeWork',
-          name: proj.title,
-          alternativeHeadline: proj.subtitle,
-          description: proj.desc,
-          url: `${SITE_URL}/projects/${proj.slug}`,
-          sameAs: proj.link,
-          image: `${SITE_URL}${proj.image}`,
-          keywords: proj.tech.join(', '),
-          author: { '@id': `${SITE_URL}/#person` },
-        },
-      })),
     },
   ],
 };

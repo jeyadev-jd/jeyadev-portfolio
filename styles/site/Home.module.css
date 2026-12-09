@@ -381,3 +381,28 @@
   .service h3 { margin-top: 1.6rem; min-height: 2.3em; display: flex; align-items: flex-end; }
   .service .chips { margin-top: auto; padding-top: .8rem; }
 }
+
+/* ─── FAQ ─── */
+.faqSection { padding: clamp(5rem, 11vw, 9rem) 0 0; }
+.faqInner { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.faqHead { position: sticky; top: 110px; }
+.faqHead h2 { font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.035em; line-height: 1.05; margin: 0 0 1rem; }
+.faqHead > p:last-child { color: var(--ink-soft); line-height: 1.6; margin: 0; }
+.faqList { display: grid; gap: .6rem; }
+.faqList details { border-radius: 20px; background: var(--surface); transition: background .3s, box-shadow .3s; }
+.faqList details[open] { background: #fff; box-shadow: 0 0 0 1px var(--line), 0 24px 50px -34px rgba(0,0,0,.3); }
+.faqList summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem 1.3rem; cursor: pointer; list-style: none; }
+.faqList summary::-webkit-details-marker { display: none; }
+.faqList summary h3 { margin: 0; font-family: var(--font-sans); font-size: 1.04rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.4; }
+.faqList summary::after { content: '+'; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 1.1rem; transition: transform .45s var(--ease); }
+.faqList details[open] summary::after { transform: rotate(45deg); }
+.faqList details p { margin: 0; padding: 0 1.3rem 1.2rem; color: var(--ink-soft); line-height: 1.65; }
+@media (max-width: 860px) {
+  .faqInner { grid-template-columns: 1fr; }
+  .faqHead { position: static; }
+}
+@media (max-width: 640px) {
+  .faqList summary { padding: 1rem 1.1rem; min-height: 56px; }
+  .faqList summary h3 { font-size: .98rem; }
+  .faqList details p { padding: 0 1.1rem 1.1rem; font-size: .95rem; }
+}

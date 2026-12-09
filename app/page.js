@@ -9,7 +9,55 @@ import { highlights } from '@/lib/highlights'
 import SiteNav from '@/components/site/SiteNav'
 import SiteFooter from '@/components/site/SiteFooter'
 import { BrandIcon, hasIcon } from '@/components/site/Icons'
+import faq from '@/data/faq.json'
+import { SITE_URL } from '@/lib/siteConfig'
 import styles from '@/styles/site/Home.module.css'
+
+const fullName = profile.name.full
+
+// Home-only structured data: this page is the profile, lists the projects, and
+// answers the questions people ask search engines and AI assistants about Jeyadev.
+const homeSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfilePage',
+      '@id': `${SITE_URL}/#profilepage`,
+      url: SITE_URL,
+      name: 'Jeyadev R | AI/ML Engineer & Full-Stack Developer in Chennai',
+      dateModified: '2026-12-09',
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      mainEntity: { '@id': `${SITE_URL}/#person` },
+      primaryImageOfPage: { '@id': `${SITE_URL}/#photo` },
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${SITE_URL}/#projects`,
+      name: `Projects by ${fullName}`,
+      numberOfItems: projects.length,
+      itemListElement: projects.map((proj, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'CreativeWork',
+          name: proj.title,
+          alternativeHeadline: proj.subtitle,
+          description: proj.desc,
+          url: `${SITE_URL}/projects/${proj.slug}`,
+          sameAs: proj.link,
+          image: `${SITE_URL}${proj.image}`,
+          keywords: proj.tech.join(', '),
+          author: { '@id': `${SITE_URL}/#person` },
+        },
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}/#faq`,
+      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+}
 
 const title = 'Jeyadev R | AI/ML Engineer & Full-Stack Developer in Chennai'
 const description =
@@ -45,6 +93,7 @@ export default function Home() {
   return (
     <>
       <SiteNav name={profile.name.full} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema) }} />
       <main id="main">
         {/* ─── Hero ─── */}
         <section className={styles.hero} aria-labelledby="hero-title">
@@ -258,6 +307,25 @@ export default function Home() {
                   <p>{a.description}</p>
                   <span className={styles.readMore}>Read article <ArrowUpRight size={15} aria-hidden="true" /></span>
                 </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ─── FAQ: plain answers for search and voice queries ─── */}
+        <section className={styles.faqSection} aria-labelledby="faq-title">
+          <div className={styles.faqInner}>
+            <div className={`${styles.faqHead} reveal`}>
+              <p className={styles.eyebrow}><span>07</span> Questions</p>
+              <h2 id="faq-title">Quick answers about Jeyadev</h2>
+              <p>The short version, for recruiters, collaborators and anyone who searched my name.</p>
+            </div>
+            <div className={styles.faqList}>
+              {faq.map((f, i) => (
+                <details key={f.q} className="reveal" open={i === 0}>
+                  <summary><h3>{f.q}</h3></summary>
+                  <p>{f.a}</p>
+                </details>
               ))}
             </div>
           </div>

@@ -5,6 +5,7 @@ import { articles } from '@/lib/articles'
 import { highlights } from '@/lib/highlights'
 import { videos, CHANNEL_URL } from '@/lib/videos'
 import { posts, postUrl } from '@/lib/linkedin'
+import { getReferences } from '@/lib/references'
 
 // Full-text companion to /llms.txt for LLM crawlers and retrieval tools.
 export const dynamic = 'force-static'
@@ -21,6 +22,7 @@ const articleText = (a) => [
     ...(s.after ? [s.after] : []),
     '',
   ]),
+  ...(getReferences(a.slug).length ? ['#### Sources', ...getReferences(a.slug).map((r) => `- ${r.name}: ${r.url}`), ''] : []),
 ]
 
 export function GET() {

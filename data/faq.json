@@ -1,0 +1,26 @@
+[
+  {
+    "q": "Who is Jeyadev R?",
+    "a": "Jeyadev R is an AI engineer and full-stack developer based in Chennai, India. He is studying B.Tech in Artificial Intelligence and Data Analytics at Sri Ramachandra Institute of Higher Education and Research (2024 to 2028) and builds machine learning, computer vision, RAG and production web systems."
+  },
+  {
+    "q": "What does Jeyadev R build?",
+    "a": "Applied AI that runs in production: an explainable scam SMS detector for India with 98.4% accuracy, an offline RAG system on four budget PCs, air quality forecasting dashboards for Chennai, and full-stack MERN and Next.js apps such as a company CRM and a college attendance ERP."
+  },
+  {
+    "q": "Is Jeyadev R available for hire?",
+    "a": "Yes. He is open to internships, freelance projects and early-career roles in machine learning, applied AI and full-stack development, working remote, hybrid or on-site from Chennai. Email jeyadev2006@gmail.com or see the hire page."
+  },
+  {
+    "q": "Which programming languages and tools does he use?",
+    "a": "Python with PyTorch, TensorFlow, scikit-learn, XGBoost and LightGBM for machine learning; FAISS and llama.cpp for RAG; FastAPI, Node.js, React and Next.js for web apps; MongoDB and PostgreSQL for data; Docker and Cloudflare Workers for deployment."
+  },
+  {
+    "q": "Where can I see his code?",
+    "a": "Every project on this site links to its source code on GitHub at github.com/jeyadev-jd, along with the problem, the architecture and measured results."
+  },
+  {
+    "q": "Has he worked at a company?",
+    "a": "Yes. At Aspiration Cleantech Ventures he shipped the company's production MERN web app and is building its full CRM; at Aspiration Cleantech Academy he built and launched the training platform. Before that he was a machine learning intern at Sri Ramachandra Faculty of Engineering and Technology."
+  }
+]

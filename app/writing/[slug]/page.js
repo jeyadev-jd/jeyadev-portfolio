@@ -15,6 +15,7 @@ import { BrandIcon } from '@/components/site/Icons'
 import { SectionHead } from '@/components/media/PageHero'
 import { ArticleCard, PostCard, VideoCard } from '@/components/media/Cards'
 import { getImpact } from '@/lib/projectImpact'
+import { getReferences } from '@/lib/references'
 import { anchor, fmtDate, readTime } from '@/lib/format'
 import styles from '@/styles/pages/Media.module.css'
 
@@ -56,6 +57,7 @@ export default async function ArticlePage({ params }) {
   const post = project && posts.find((p) => p.title.toLowerCase().includes(project.title.toLowerCase()))
   const more = articles.filter((x) => x.slug !== a.slug).slice(0, 3)
   const metrics = project ? getImpact(project.slug) : []
+  const refs = getReferences(a.slug)
 
   const crumbs = [
     { name: 'Home', href: '/' },
@@ -82,6 +84,9 @@ export default async function ArticlePage({ params }) {
           author: { '@id': `${SITE_URL}/#person` },
           about: project ? { '@type': 'CreativeWork', name: project.title, url: `${SITE_URL}/projects/${project.slug}` } : undefined,
           isPartOf: { '@id': `${SITE_URL}/#website` },
+          inLanguage: 'en',
+          wordCount: readTime(a) * 220,
+          citation: refs.map((r) => ({ '@type': 'CreativeWork', name: r.name, url: r.url })),
         }}
       />
       <div className={styles.progress} aria-hidden="true" />
@@ -117,6 +122,7 @@ export default async function ArticlePage({ params }) {
               <a key={s.h} href={`#${anchor(s.h)}`}><span>{String(i + 1).padStart(2, '0')}</span>{s.h}</a>
             ))}
             {a.faq && <a href="#faq"><span>?</span>Questions people ask</a>}
+            {refs.length > 0 && <a href="#sources"><span>↗</span>Sources</a>}
           </nav>
 
           <div className={styles.body}>
@@ -145,6 +151,17 @@ export default async function ArticlePage({ params }) {
                     </details>
                   ))}
                 </div>
+              </section>
+            )}
+
+            {refs.length > 0 && (
+              <section id="sources">
+                <h2><span>↗</span>Sources and further reading</h2>
+                <ol className={styles.refs}>
+                  {refs.map((r) => (
+                    <li key={r.url}><a href={r.url} target="_blank" rel="noopener">{r.name}</a></li>
+                  ))}
+                </ol>
               </section>
             )}
 

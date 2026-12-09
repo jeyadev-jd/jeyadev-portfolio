@@ -6,24 +6,27 @@ import { articles } from '@/lib/articles'
 // sitemap 0.9 schema requires (Next's built-in sitemap puts them first).
 export const dynamic = 'force-static'
 
-// Fixed date, bumped when content changes. A lastmod that changes on every
-// request teaches Google to ignore it.
-const LASTMOD = '2026-10-18'
+// Real dates only: bump SITE_UPDATED when page content changes. Articles use their
+// own updated date. A lastmod that changes on every request teaches Google to ignore it.
+const SITE_UPDATED = '2026-12-09'
+const newest = (dates) => dates.sort().at(-1)
+const articleDate = (a) => a.updated ?? a.date
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 const pages = [
-  { path: '', changefreq: 'monthly', priority: '1.0', images: ['/brand/jeyadev.webp', '/opengraph-image.png'] },
-  { path: '/about', changefreq: 'monthly', priority: '0.9', images: ['/brand/jeyadev.webp'] },
-  { path: '/hire', changefreq: 'monthly', priority: '0.9', images: [] },
-  { path: '/projects', changefreq: 'monthly', priority: '0.9', images: [] },
-  { path: '/linkedin', changefreq: 'monthly', priority: '0.7', images: [] },
-  { path: '/blog', changefreq: 'weekly', priority: '0.9', images: [] },
-  { path: '/videos', changefreq: 'monthly', priority: '0.7', images: [] },
-  { path: '/writing', changefreq: 'monthly', priority: '0.8', images: [] },
-  ...articles.map((a) => ({ path: `/writing/${a.slug}`, changefreq: 'yearly', priority: '0.8', images: [] })),
+  { path: '', lastmod: SITE_UPDATED, changefreq: 'monthly', priority: '1.0', images: ['/brand/jeyadev.webp', '/opengraph-image.png'] },
+  { path: '/about', lastmod: SITE_UPDATED, changefreq: 'monthly', priority: '0.9', images: ['/brand/jeyadev.webp'] },
+  { path: '/hire', lastmod: SITE_UPDATED, changefreq: 'monthly', priority: '0.9', images: [] },
+  { path: '/projects', lastmod: SITE_UPDATED, changefreq: 'monthly', priority: '0.9', images: [] },
+  { path: '/linkedin', lastmod: SITE_UPDATED, changefreq: 'monthly', priority: '0.7', images: [] },
+  { path: '/blog', lastmod: newest([SITE_UPDATED, ...articles.map(articleDate)]), changefreq: 'weekly', priority: '0.9', images: [] },
+  { path: '/videos', lastmod: SITE_UPDATED, changefreq: 'monthly', priority: '0.7', images: [] },
+  { path: '/writing', lastmod: newest([SITE_UPDATED, ...articles.map(articleDate)]), changefreq: 'monthly', priority: '0.8', images: [] },
+  ...articles.map((a) => ({ path: `/writing/${a.slug}`, lastmod: articleDate(a), changefreq: 'yearly', priority: '0.8', images: [] })),
   ...projects.map((p) => ({
     path: `/projects/${p.slug}`,
+    lastmod: SITE_UPDATED,
     changefreq: 'yearly',
     priority: '0.7',
     images: [p.image],
@@ -31,10 +34,10 @@ const pages = [
 ]
 
 export function GET() {
-  const urls = pages.map(({ path, changefreq, priority, images }) => [
+  const urls = pages.map(({ path, lastmod, changefreq, priority, images }) => [
     '  <url>',
     `    <loc>${esc(SITE_URL + path)}</loc>`,
-    `    <lastmod>${LASTMOD}</lastmod>`,
+    `    <lastmod>${lastmod}</lastmod>`,
     `    <changefreq>${changefreq}</changefreq>`,
     `    <priority>${priority}</priority>`,
     ...images.map((img) => `    <image:image><image:loc>${esc(SITE_URL + img)}</image:loc></image:image>`),
