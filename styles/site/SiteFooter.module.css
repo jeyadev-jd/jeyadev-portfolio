@@ -13,7 +13,7 @@
 
 /* CTA */
 .cta { padding: 3.5rem 0 3rem; }
-.kicker { display: inline-flex; align-items: center; gap: .6rem; color: var(--ink-mute); margin: 0 0 .8rem; font-size: .95rem; }
+.kicker { display: flex; width: fit-content; align-items: center; gap: .6rem; color: var(--ink-mute); margin: 0 0 .8rem; font-size: .95rem; }
 .dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
 .dot::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid #16a34a; animation: ping 2s var(--ease) infinite; }
 .big {

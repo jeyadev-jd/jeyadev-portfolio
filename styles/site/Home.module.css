@@ -372,3 +372,12 @@
   .workText .workLink { margin-top: auto; padding-top: .6rem; }
 }
 .contactLogo img { width: 100%; height: auto; }
+
+/* Desktop service cards: icon, title and text line up across all four cards;
+   tags sit on the bottom edge. */
+@media (min-width: 641px) {
+  .service { min-height: 0; }
+  .serviceIcon { margin-bottom: 0; }
+  .service h3 { margin-top: 1.6rem; min-height: 2.3em; display: flex; align-items: flex-end; }
+  .service .chips { margin-top: auto; padding-top: .8rem; }
+}
