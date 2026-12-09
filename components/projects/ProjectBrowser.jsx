@@ -1,11 +1,11 @@
 'use client'
 
 import { startTransition, useState, ViewTransition } from 'react'
-import ProjectCard from '@/components/projects/ProjectCard'
 import styles from '@/styles/projects/Projects.module.css'
 
-// Category filter over every project. All cards are in the HTML for crawlers;
-// filtering only hides some, and the grid animates between states.
+// Category filter over every project. Cards arrive already rendered on the server
+// (so icon data never ships to the browser); filtering only hides some of them,
+// and the grid animates between states.
 export default function ProjectBrowser({ items, categories }) {
   const [active, setActive] = useState('All')
   const shown = active === 'All' ? items : items.filter((i) => i.category === active)
@@ -28,9 +28,9 @@ export default function ProjectBrowser({ items, categories }) {
       </div>
       <p className={styles.showing} aria-live="polite">Showing {shown.length} {active === 'All' ? '' : `${active} `}projects</p>
       <ul className={styles.grid}>
-        {shown.map(({ p, metric }) => (
-          <ViewTransition key={p.slug} name={`card-${p.slug}`} default="none" update="auto" enter="card-in" exit="card-out">
-            <li><ProjectCard p={p} metric={metric} /></li>
+        {shown.map(({ slug, card }) => (
+          <ViewTransition key={slug} name={`card-${slug}`} default="none" update="auto" enter="card-in" exit="card-out">
+            <li>{card}</li>
           </ViewTransition>
         ))}
       </ul>

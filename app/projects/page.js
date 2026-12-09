@@ -37,15 +37,14 @@ const counts = Object.fromEntries(categories.map((c) => [c, projects.filter((p) 
 const measured = projects.filter((p) => impact[p.slug]).length
 const SPOTLIGHT = ['scamshield', 'sret-rag', 'phys-trust-lite']
 const spotlight = SPOTLIGHT.map((s) => projects.find((p) => p.slug === s)).filter(Boolean)
-// Only what the cards render is sent to the client component.
 // Small categories (one or two projects) are grouped so the filter stays short.
 const group = (p) => (counts[category(p.type)] >= 3 ? category(p.type) : 'Tools & learning')
 const filterCategories = [...new Set(projects.map(group))]
 const items = projects.map((p) => ({
-    category: group(p),
-    metric: getImpact(p.slug)[0] ?? null,
-    p: { slug: p.slug, title: p.title, subtitle: p.subtitle, type: p.type, image: p.image, tech: p.tech },
-  }))
+  slug: p.slug,
+  category: group(p),
+  card: <ProjectCard p={p} metric={getImpact(p.slug)[0]} />,
+}))
 
 export default function ProjectsPage() {
   return (
