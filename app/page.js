@@ -109,7 +109,7 @@ export default function Home() {
               {[0, 1].map((copy) =>
                 skills.map((s) => (
                   <li key={`${copy}-${s}`} aria-hidden={copy === 1 ? true : undefined}>
-                    <BrandIcon name={s} size={26} />
+                    <span className={styles.tile}><BrandIcon name={s} size={22} /></span>
                     <span>{s}</span>
                   </li>
                 )),

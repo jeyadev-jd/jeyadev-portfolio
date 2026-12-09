@@ -39,7 +39,8 @@
  },
  "CatBoost": {
   "type": "line",
-  "icon": "TreePine"
+  "icon": "TreePine",
+  "color": "#d9a400"
  },
  "ChemBERTa": {
   "type": "brand",
@@ -129,7 +130,8 @@
  },
  "FAISS": {
   "type": "line",
-  "icon": "Database"
+  "icon": "Database",
+  "color": "#0467df"
  },
  "FastAPI": {
   "type": "brand",
@@ -263,7 +265,8 @@
  },
  "LightGBM": {
   "type": "line",
-  "icon": "TreePine"
+  "icon": "TreePine",
+  "color": "#3e9a3e"
  },
  "LiteSpeed": {
   "type": "line",
@@ -291,7 +294,8 @@
  },
  "NeuralProphet": {
   "type": "line",
-  "icon": "ChartSpline"
+  "icon": "ChartSpline",
+  "color": "#0467df"
  },
  "Next.js": {
   "type": "brand",
@@ -361,7 +365,8 @@
  },
  "Prophet": {
   "type": "line",
-  "icon": "ChartSpline"
+  "icon": "ChartSpline",
+  "color": "#0467df"
  },
  "PyTorch": {
   "type": "brand",
@@ -497,7 +502,8 @@
  },
  "XGBoost": {
   "type": "line",
-  "icon": "TreePine"
+  "icon": "TreePine",
+  "color": "#1a8fc4"
  },
  "YOLOv4": {
   "type": "line",

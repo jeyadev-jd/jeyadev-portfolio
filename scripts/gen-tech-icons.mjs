@@ -36,6 +36,9 @@ const lineIcon = {
   'Digital Marketing': 'Megaphone',
 }
 
+// Accent colours for line icons that stand in for a library's own logo.
+const lineColor = { XGBoost: '#1a8fc4', LightGBM: '#3e9a3e', CatBoost: '#d9a400', Prophet: '#0467df', NeuralProphet: '#0467df', FAISS: '#0467df' }
+
 const norm = (s) => s.toLowerCase().replace(/\+/g, 'plus').replace(/\./g, 'dot').replace(/[^a-z0-9]/g, '')
 const byTitle = {}
 for (const [k, v] of Object.entries(si)) if (k.startsWith('si')) { byTitle[norm(v.title)] = k; byTitle[k.slice(2).toLowerCase()] ??= k }
@@ -54,7 +57,7 @@ const missing = []
 for (const name of [...names].sort()) {
   const key = brandAlias[name] ?? byTitle[norm(name)]
   if (key && si[key]) out[name] = { type: 'brand', title: si[key].title, color: readable(si[key].hex), path: si[key].path }
-  else if (lineIcon[name]) out[name] = { type: 'line', icon: lineIcon[name] }
+  else if (lineIcon[name]) out[name] = { type: 'line', icon: lineIcon[name], ...(lineColor[name] && { color: lineColor[name] }) }
   else missing.push(name)
 }
 // LinkedIn is not in simple-icons.

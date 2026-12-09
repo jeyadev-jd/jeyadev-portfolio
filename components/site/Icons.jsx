@@ -19,7 +19,7 @@ export function BrandIcon({ name, size = 22, className, colored = true }) {
   if (!icon) return null
   if (icon.type === 'line') {
     const Icon = line[icon.icon]
-    return Icon ? <Icon size={size} strokeWidth={1.9} className={className} aria-label={name} role="img" /> : null
+    return Icon ? <Icon size={size} strokeWidth={1.9} color={colored && icon.color ? icon.color : 'currentColor'} className={className} aria-label={name} role="img" /> : null
   }
   return (
     <svg
