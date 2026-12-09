@@ -19,6 +19,10 @@
 			"service": "jeyadev-portfolio"
 		}
 	],
+	"routes": [
+		{ "pattern": "jeyadev.dev", "custom_domain": true },
+		{ "pattern": "www.jeyadev.dev", "custom_domain": true }
+	],
 	"images": {
 		// Enable image optimization
 		// see https://opennext.js.org/cloudflare/howtos/image
