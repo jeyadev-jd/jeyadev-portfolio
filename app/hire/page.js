@@ -2,9 +2,13 @@ import { withSeo } from '@/lib/seo'
 import Link from 'next/link'
 import { SITE_URL } from '@/lib/siteConfig'
 import profile from '@/data/profile.json'
-import { projects, category, snippet } from '@/lib/projects'
+import { projects, category } from '@/lib/projects'
 import PageShell, { JsonLd, breadcrumbSchema } from '@/components/pages/PageShell'
 import styles from '@/styles/pages/Content.module.css'
+import hs from '@/styles/projects/Projects.module.css'
+import ProjectCard from '@/components/projects/ProjectCard'
+import { BrandIcon, hasIcon } from '@/components/site/Icons'
+import { getImpact } from '@/lib/projectImpact'
 
 const fullName = profile.name.full
 const city = profile.location.based.split(',')[0]
@@ -30,7 +34,7 @@ const crumbs = [
   { name: 'Hire', href: '/hire' },
 ]
 
-const aiProjects = projects.filter((p) => category(p.type) === 'AI').slice(0, 4)
+const aiProjects = ['scamshield', 'sret-rag', 'phys-trust-lite'].map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean)
 const fullStackProjects = projects.filter((p) => category(p.type) === 'Full-Stack').slice(0, 3)
 
 const faqs = [
@@ -105,38 +109,22 @@ export default function HirePage() {
       </div>
 
       <h2 className={styles.h2}>AI and machine learning work</h2>
-      <ul className={styles.grid}>
+      <ul className={hs.grid}>
         {aiProjects.map((p) => (
-          <li key={p.id}>
-            <Link href={`/projects/${p.slug}`} className={styles.card}>
-              <div className={styles.cardBody}>
-                <span className={styles.eyebrow}>{p.type}</span>
-                <h3 className={styles.cardTitle}>{p.title}</h3>
-                <p className={styles.cardSub}>{p.subtitle}</p>
-              </div>
-            </Link>
-          </li>
+          <li key={p.id}><ProjectCard p={p} metric={getImpact(p.slug)[0]} /></li>
         ))}
       </ul>
 
       <h2 className={styles.h2}>Full-stack work</h2>
-      <ul className={styles.grid}>
+      <ul className={hs.grid}>
         {fullStackProjects.map((p) => (
-          <li key={p.id}>
-            <Link href={`/projects/${p.slug}`} className={styles.card}>
-              <div className={styles.cardBody}>
-                <span className={styles.eyebrow}>{p.type}</span>
-                <h3 className={styles.cardTitle}>{p.title}</h3>
-                <p className={styles.cardSub}>{snippet(p.desc, 90)}</p>
-              </div>
-            </Link>
-          </li>
+          <li key={p.id}><ProjectCard p={p} metric={getImpact(p.slug)[0]} /></li>
         ))}
       </ul>
 
       <h2 className={styles.h2}>Stack</h2>
       <ul className={styles.tags}>
-        {profile.skills.map((s) => <li key={s} className={styles.tag}>{s}</li>)}
+        {profile.skills.map((s) => <li key={s} className={`${styles.tag} ${hs.skill}`}>{hasIcon(s) && <BrandIcon name={s} size={14} />}{s}</li>)}
       </ul>
 
       <h2 className={styles.h2}>Quick answers</h2>

@@ -5,7 +5,7 @@
   display: inline-flex; align-items: center; gap: 1rem;
   font-family: var(--font-serif); font-weight: 600; letter-spacing: -.04em;
   font-size: clamp(3rem, 10vw, 8.5rem); line-height: .95;
-  background: linear-gradient(90deg, var(--ink) 0 50%, var(--ink-mute) 50% 100%) right / 200% 100%;
+  background: linear-gradient(90deg, var(--ink-mute) 0 50%, var(--ink) 50% 100%) right / 200% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
   transition: background-position .9s var(--ease);
 }

@@ -7,6 +7,12 @@ import { projects } from '@/lib/projects'
 import { highlights } from '@/lib/highlights'
 import PageShell, { JsonLd, breadcrumbSchema } from '@/components/pages/PageShell'
 import styles from '@/styles/pages/Content.module.css'
+import a from '@/styles/pages/About.module.css'
+import content from '@/data/content.json'
+import { ArrowRight, ArrowUpRight, Award, Briefcase, Globe, GraduationCap, Mail, MapPin, User } from 'lucide-react'
+import { BrandIcon, hasIcon } from '@/components/site/Icons'
+import ProjectCard from '@/components/projects/ProjectCard'
+import { getImpact } from '@/lib/projectImpact'
 
 const fullName = profile.name.full
 const title = `About ${fullName}: ${profile.roles.short} in ${profile.location.based.split(',')[0]}`
@@ -22,7 +28,7 @@ export const metadata = withSeo('/about', {
     siteName: fullName,
     title: `${title} | ${fullName}`,
     description,
-    images: [{ url: '/brand/jeyadev.webp', width: 800, height: 800, alt: `${fullName}, ${profile.roles.short}` }],
+    images: [{ url: '/brand/jeyadev.webp', width: 1190, height: 1322, alt: `${fullName}, ${profile.roles.short}` }],
   },
 })
 
@@ -31,7 +37,7 @@ const crumbs = [
   { name: 'About', href: '/about' },
 ]
 
-const featured = projects.slice(0, 6)
+const featured = ['scamshield', 'sret-rag', 'absorbai'].map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean)
 
 export default function AboutPage() {
   return (
@@ -48,80 +54,108 @@ export default function AboutPage() {
         }}
       />
 
-      <div className={styles.intro}>
-        <div className={styles.portrait}>
-          <Image src="/brand/jeyadev.webp" alt={`${fullName}, ${profile.roles.short} from ${profile.location.based}`} fill priority sizes="176px" />
+      <header className={a.hero}>
+        <div className={a.portrait}>
+          <Image src="/brand/jeyadev.webp" alt={`${fullName}, ${profile.roles.short} from ${profile.location.based}`} fill priority sizes="(max-width: 860px) 70vw, 380px" />
         </div>
-        <div>
-          <p className={styles.eyebrow}>{profile.roles.detailed}</p>
-          <h1 className={styles.h1}>About {fullName}</h1>
-          <p className={styles.lead}>{profile.tagline}</p>
+        <div className={a.heroText}>
+          <p className={styles.eyebrow}>About</p>
+          <h1 className={a.title}>I build AI that leaves the notebook.</h1>
+          <p className={a.lead}>
+            {fullName} · {profile.roles.short} and full-stack developer in {profile.location.based}. {profile.education.degree} student who learns by shipping.
+          </p>
+          <dl className={a.stats}>
+            {profile.stats.map((s) => <div key={s.label}><dt>{s.value}</dt><dd>{s.label}</dd></div>)}
+          </dl>
+          <div className={a.actions}>
+            <Link href="/projects" className={a.btn}>See my work <ArrowRight size={16} aria-hidden="true" /></Link>
+            <a href={`mailto:${profile.email}`} className={a.btnGhost}><Mail size={16} aria-hidden="true" /> Email me</a>
+          </div>
         </div>
-      </div>
+      </header>
 
-      <h2 className={styles.h2}>Who I am</h2>
-      <div className={styles.prose}><p>{profile.bio}</p></div>
+      <section className={a.split} aria-labelledby="story">
+        <h2 id="story" className={a.label}>My story</h2>
+        <div className={a.story}>
+          <p className={a.pull}>{content.statement}</p>
+          <ul className={a.focus}>
+            {content.services.map((sv) => <li key={sv.title}><strong>{sv.title}</strong>{sv.tags.join(' · ')}</li>)}
+          </ul>
+        </div>
+      </section>
 
-      <dl className={styles.facts}>
-        <div className={styles.fact}><dt>Also written as</dt><dd>R Jeyadev, Jayadev R</dd></div>
-        <div className={styles.fact}><dt>Based in</dt><dd>{profile.location.based}</dd></div>
-        <div className={styles.fact}><dt>Work mode</dt><dd>{profile.location.availability}</dd></div>
-        <div className={styles.fact}><dt>Education</dt><dd>{profile.education.degree}, {profile.education.institution} ({profile.education.period})</dd></div>
-        <div className={styles.fact}><dt>Contact</dt><dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd></div>
-      </dl>
+      <section className={a.split} aria-labelledby="facts">
+        <h2 id="facts" className={a.label}>Quick facts</h2>
+        <dl className={a.facts}>
+          <div><GraduationCap size={20} aria-hidden="true" /><dt>Education</dt><dd>{profile.education.degree}, {profile.education.institution} ({profile.education.period})</dd></div>
+          <div><MapPin size={20} aria-hidden="true" /><dt>Based in</dt><dd>{profile.location.based} · {profile.location.availability}</dd></div>
+          <div><Mail size={20} aria-hidden="true" /><dt>Contact</dt><dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd></div>
+          <div><User size={20} aria-hidden="true" /><dt>Also written as</dt><dd>R Jeyadev, Jayadev R</dd></div>
+        </dl>
+      </section>
 
-      <h2 className={styles.h2} id="experience">Experience</h2>
-      <ol className={styles.timeline}>
-        {profile.experience.map((e) => (
-          <li key={e.id} className={styles.timelineItem}>
-            <h3>{e.role}, {e.company}</h3>
-            <p className={styles.timelineMeta}>{e.type} · {e.location} · {e.period} to {e.periodEnd}</p>
-            <p className={styles.prose}>{e.desc}</p>
-            <ul className={styles.tags}>
-              {e.tech?.map((t) => <li key={t} className={styles.tag}>{t}</li>)}
-            </ul>
-          </li>
-        ))}
-      </ol>
-
-      <h2 className={styles.h2} id="shipped">Live sites I built</h2>
-      <ul className={styles.prose}>
-        <li><a href="https://aspcv.com" target="_blank" rel="noopener noreferrer">aspcv.com</a>: corporate website for Aspiration Cleantech Ventures, built on WordPress with a custom Astra child theme.</li>
-        <li><a href="https://aspcvacademy.com" target="_blank" rel="noopener noreferrer">aspcvacademy.com</a>: Aspiration Cleantech Academy training platform, built with React and deployed live.</li>
-        <li>A full-stack CRM and ERP system for Aspiration Cleantech, covering leads, projects, HR, payroll, inventory and invoicing.</li>
-      </ul>
-
-      <h2 className={styles.h2} id="highlights">Highlights and community</h2>
-      <ul className={styles.prose}>
-        {highlights.map((h) => (
-          <li key={h.title}><strong>{h.title}.</strong> {h.detail}</li>
-        ))}
-      </ul>
-
-      <h2 className={styles.h2}>Skills</h2>
-      <ul className={styles.tags}>
-        {profile.skills.map((s) => <li key={s} className={styles.tag}>{s}</li>)}
-      </ul>
-
-      <h2 className={styles.h2}>Selected projects</h2>
-      <ul className={styles.grid}>
-        {featured.map((p) => (
-          <li key={p.id}>
-            <Link href={`/projects/${p.slug}`} className={styles.card}>
-              <div className={styles.cardBody}>
-                <span className={styles.eyebrow}>{p.type}</span>
-                <h3 className={styles.cardTitle}>{p.title}</h3>
-                <p className={styles.cardSub}>{p.subtitle}</p>
+      <section className={a.split} aria-labelledby="experience">
+        <h2 id="experience" className={a.label}>Experience</h2>
+        <ol className={a.exp}>
+          {profile.experience.map((e) => (
+            <li key={e.id}>
+              <div className={a.logo}>{e.logo ? <Image src={e.logo} alt="" width={48} height={48} /> : <Briefcase size={20} aria-hidden="true" />}</div>
+              <div>
+                <p className={a.when}>{e.period}{e.periodEnd ? ` to ${e.periodEnd}` : ''} · {e.type}</p>
+                <h3>{e.role}</h3>
+                <p className={a.where}>{e.company}</p>
+                <p>{e.bullets?.[0] ?? e.desc}</p>
+                {e.tech?.length > 0 && (
+                  <ul className={a.chips}>{e.tech.map((t) => <li key={t}>{hasIcon(t) && <BrandIcon name={t} size={13} />}{t}</li>)}</ul>
+                )}
               </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-      <div className={styles.actions} id="contact">
-        <Link href="/projects" className={styles.btn}>See all {projects.length} projects</Link>
-        <a href={`mailto:${profile.email}`} className={`${styles.btn} ${styles.btnGhost}`}>Email me</a>
-      </div>
+      <section className={a.split} aria-labelledby="shipped">
+        <h2 id="shipped" className={a.label}>Live in production</h2>
+        <ul className={a.live}>
+          {[
+            ['https://aspcv.com', 'aspcv.com', 'Corporate site for Aspiration Cleantech Ventures. WordPress with a custom Astra child theme.'],
+            ['https://aspcvacademy.com', 'aspcvacademy.com', 'Training platform for Aspiration Cleantech Academy, taking applications from across India.'],
+            ['/projects/aspcv-crm', 'ASPCV CRM', 'Full-stack CRM and ERP: leads, projects, HR, payroll, inventory and invoicing. In daily use.'],
+          ].map(([href, name, text]) => (
+            <li key={name}>
+              <a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                <Globe size={20} aria-hidden="true" />
+                <strong>{name}</strong>
+                <span>{text}</span>
+                <ArrowUpRight size={18} aria-hidden="true" className={a.liveGo} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={a.split} aria-labelledby="highlights">
+        <h2 id="highlights" className={a.label}>Recognition</h2>
+        <ul className={a.awards}>
+          {highlights.map((h) => (
+            <li key={h.title}><Award size={18} aria-hidden="true" /><div><h3>{h.title}</h3><p>{h.detail}</p></div></li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={a.split} aria-labelledby="skills">
+        <h2 id="skills" className={a.label}>Toolkit</h2>
+        <ul className={a.skills}>
+          {profile.skills.map((s) => <li key={s}>{hasIcon(s) && <BrandIcon name={s} size={22} />}<span>{s}</span></li>)}
+        </ul>
+      </section>
+
+      <section aria-labelledby="selected">
+        <h2 id="selected" className={styles.h2}>Selected projects</h2>
+        <ul className={a.projects}>
+          {featured.map((p) => <li key={p.slug}><ProjectCard p={p} metric={getImpact(p.slug)[0]} /></li>)}
+        </ul>
+      </section>
     </PageShell>
   )
 }

@@ -1,9 +1,11 @@
 import { withSeo } from '@/lib/seo'
-import Image from 'next/image'
-import Link from 'next/link'
 import { SITE_URL } from '@/lib/siteConfig'
 import profile from '@/data/profile.json'
-import { projects, category, snippet } from '@/lib/projects'
+import { projects, category } from '@/lib/projects'
+import { getImpact, impact } from '@/lib/projectImpact'
+import ProjectCard from '@/components/projects/ProjectCard'
+import ProjectBrowser from '@/components/projects/ProjectBrowser'
+import ps from '@/styles/projects/Projects.module.css'
 import PageShell, { JsonLd, breadcrumbSchema } from '@/components/pages/PageShell'
 import styles from '@/styles/pages/Content.module.css'
 
@@ -31,6 +33,19 @@ const crumbs = [
 ]
 
 const categories = [...new Set(projects.map((p) => category(p.type)))]
+const counts = Object.fromEntries(categories.map((c) => [c, projects.filter((p) => category(p.type) === c).length]))
+const measured = projects.filter((p) => impact[p.slug]).length
+const SPOTLIGHT = ['scamshield', 'sret-rag', 'phys-trust-lite']
+const spotlight = SPOTLIGHT.map((s) => projects.find((p) => p.slug === s)).filter(Boolean)
+// Only what the cards render is sent to the client component.
+// Small categories (one or two projects) are grouped so the filter stays short.
+const group = (p) => (counts[category(p.type)] >= 3 ? category(p.type) : 'Tools & learning')
+const filterCategories = [...new Set(projects.map(group))]
+const items = projects.map((p) => ({
+    category: group(p),
+    metric: getImpact(p.slug)[0] ?? null,
+    p: { slug: p.slug, title: p.title, subtitle: p.subtitle, type: p.type, image: p.image, tech: p.tech },
+  }))
 
 export default function ProjectsPage() {
   return (
@@ -57,46 +72,36 @@ export default function ProjectsPage() {
         }}
       />
 
-      <p className={styles.eyebrow}>Portfolio</p>
-      <h1 className={styles.h1}>Projects by {fullName}</h1>
-      <p className={styles.lead}>
-        {projects.length} AI, machine learning and full-stack projects, from research prototypes to apps
-        running in production. Each page covers what the project does, how it works and the stack behind it.
-      </p>
+      <header className={ps.head}>
+        <p className={styles.eyebrow}>Portfolio · {projects.length} projects</p>
+        <h1 className={styles.h1}>Projects that ship, with numbers to back them</h1>
+        <p className={styles.lead}>
+          Machine learning, computer vision, RAG and full-stack apps. Every project links to its source, and every number
+          below comes from the project itself.
+        </p>
+        <dl className={ps.counts}>
+          <div><dt>{projects.length}</dt><dd>projects built</dd></div>
+          <div><dt>{counts.AI}</dt><dd>AI and ML systems</dd></div>
+          <div><dt>{counts['Full-Stack']}</dt><dd>full-stack apps</dd></div>
+          <div><dt>{measured}</dt><dd>with measured results</dd></div>
+        </dl>
+      </header>
 
-      <ul className={styles.filters} aria-label="Categories">
-        {categories.map((c) => (
-          <li key={c}><a href={`#${c.toLowerCase().replace(/[^a-z]+/g, '-')}`}>{c}</a></li>
-        ))}
-      </ul>
+      <section aria-labelledby="spotlight" className={ps.spot}>
+        <h2 id="spotlight" className={styles.h2}>Spotlight</h2>
+        <ul className={ps.spotGrid}>
+          {spotlight.map((p, i) => (
+            <li key={p.slug} className={i === 0 ? ps.wide : undefined}>
+              <ProjectCard p={p} metric={getImpact(p.slug)[0]} size={i === 0 ? 'wide' : 'normal'} priority={i < 3} />
+            </li>
+          ))}
+        </ul>
+      </section>
 
-      {categories.map((c) => (
-        <section key={c} id={c.toLowerCase().replace(/[^a-z]+/g, '-')}>
-          <h2 className={styles.h2}>{c} projects</h2>
-          <ul className={styles.grid}>
-            {projects.filter((p) => category(p.type) === c).map((p) => (
-              <li key={p.id}>
-                <Link href={`/projects/${p.slug}`} className={styles.card}>
-                  <div className={styles.cardImg}>
-                    <Image
-                      src={p.image}
-                      alt={`${p.title} screenshot`}
-                      fill
-                      sizes="(min-width: 1152px) 360px, (min-width: 700px) 45vw, 100vw"
-                    />
-                  </div>
-                  <div className={styles.cardBody}>
-                    <span className={styles.eyebrow}>{p.type}</span>
-                    <h3 className={styles.cardTitle}>{p.title}</h3>
-                    <p className={styles.cardSub}>{p.subtitle}</p>
-                    <p className={styles.cardDesc}>{snippet(p.desc, 140)}</p>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      <section aria-labelledby="all-projects">
+        <h2 id="all-projects" className={styles.h2}>All projects</h2>
+        <ProjectBrowser items={items} categories={filterCategories} />
+      </section>
     </PageShell>
   )
 }

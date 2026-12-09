@@ -86,3 +86,10 @@ p { text-wrap: pretty; }
     transition: none !important;
   }
 }
+
+/* Project filter: cards fade/scale in and out, and the rest glide to their new slots. */
+::view-transition-group(*) { animation-duration: 450ms; animation-timing-function: var(--ease); }
+::view-transition-new(.card-in) { animation: 450ms var(--ease) both card-in; }
+::view-transition-old(.card-out) { animation: 250ms var(--ease) both card-out; }
+@keyframes card-in { from { opacity: 0; transform: scale(.94) translateY(10px); } }
+@keyframes card-out { to { opacity: 0; transform: scale(.94); } }
