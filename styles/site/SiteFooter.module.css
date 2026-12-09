@@ -74,12 +74,13 @@
 .social:hover[data-brand='github'] .socialIcon { background: #111; color: #fff; }
 .social:hover .socialGo { transform: rotate(45deg); color: var(--ink); }
 
-/* Giant name: signs off the page, cut by the bottom edge. */
-.wordmark { padding: 0 var(--pad); line-height: .78; margin-bottom: -.12em; pointer-events: none; user-select: none; }
+/* Giant name: signs off the page; full letters, descenders included. */
+.wordmark { padding: 0 var(--pad); line-height: 1.05; margin: .5rem 0 0; pointer-events: none; user-select: none; }
 .wordmark span {
   display: block; font-family: var(--font-serif); font-weight: 700; letter-spacing: -.06em;
   font-size: clamp(5rem, 22vw, 21rem); text-align: center;
-  background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.02) 85%);
+  background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.05));
+  padding-bottom: .22em;
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
