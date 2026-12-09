@@ -83,3 +83,4 @@
   .tabs { top: 70px; }
 }
 .skill { display: inline-flex; align-items: center; gap: .4rem; }
+.card[data-size='wide'] .media img { object-position: left top; }
