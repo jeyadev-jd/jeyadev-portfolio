@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import Image from 'next/image'
+import Logo from '@/components/site/Logo'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { useLenis } from 'lenis/react'
@@ -41,10 +41,11 @@ export default function SiteNav({ name }) {
     <header className={styles.bar} data-scrolled={scrolled} data-open={open}>
       <div className={styles.inner}>
         <Link href="/" className={styles.brand} aria-label={`${name}, home`} onClick={() => setOpen(false)}>
-          <span className={styles.mark}>
-            <Image src="/brand/jd-logo.png" alt="" width={42} height={42} priority />
+          <span className={styles.mark}><Logo size={42} /></span>
+          <span className={styles.word}>
+            <strong>{name}</strong>
+            <small>AI / ML Engineer</small>
           </span>
-          <span className={styles.word}>{name}</span>
         </Link>
 
         <nav aria-label="Main" className={styles.nav}>

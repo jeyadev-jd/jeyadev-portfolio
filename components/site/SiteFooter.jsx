@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import Image from 'next/image'
+import Logo from '@/components/site/Logo'
 import { ArrowUpRight, Mail, MapPin } from 'lucide-react'
 import profile from '@/data/profile.json'
 import { BrandIcon } from '@/components/site/Icons'
@@ -23,7 +23,7 @@ export default function SiteFooter() {
       <div className={styles.grid}>
         <div className={styles.brandCol}>
           <Link href="/" className={styles.brand}>
-            <Image src="/brand/jd-logo.png" alt="JD monogram logo" width={52} height={52} />
+            <Logo size={52} title="JD monogram logo" />
             <span>{profile.name.full}</span>
           </Link>
           <p>{profile.roles.detailed}</p>
