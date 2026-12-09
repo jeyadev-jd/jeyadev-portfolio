@@ -130,3 +130,6 @@
 @media (hover: none) {
   .btn:active, .btnGhost:active, .live a:active, .skills li:active { transform: scale(.97); }
 }
+@media (max-width: 640px) {
+  .focus { align-items: stretch; }
+}

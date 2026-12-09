@@ -136,3 +136,10 @@
   .card { transition: transform .2s var(--ease); }
   .card:active { transform: scale(.98); }
 }
+@media (max-width: 640px) {
+  .spotGrid { align-items: stretch; }
+  .spotGrid > li { display: flex; }
+  .spotGrid > li > .card { flex: 1; }
+  .spotGrid .body p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.8em; }
+  .spotGrid .stack { margin-top: auto; padding-top: .6rem; }
+}
