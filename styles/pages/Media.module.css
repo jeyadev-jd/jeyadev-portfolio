@@ -349,8 +349,8 @@
   .spot { padding: .55rem; border-radius: 24px; }
   .spotBody { padding: .8rem .6rem .6rem; }
 
-  /* Posts stay a vertical list on phones: easier to scan by date. */
-  .yearGroup .grid2 { display: grid; grid-template-columns: 1fr; margin: 0; padding: 0; overflow: visible; }
+  /* Each year's posts swipe sideways, so the page stays short. */
+  .yearGroup .grid2 > li { flex-basis: 84%; }
   .year { font-size: 2rem; }
   .post { padding: 1.1rem 1.15rem; }
 
