@@ -7,9 +7,16 @@ import { articles, getArticle } from '@/lib/articles'
 import { getProject } from '@/lib/projects'
 import PageShell, { JsonLd, breadcrumbSchema } from '@/components/pages/PageShell'
 import { videos } from '@/lib/videos'
-import { posts, postUrl } from '@/lib/linkedin'
-import { YouTubeEmbed, LinkedInEmbed } from '@/components/pages/Embeds'
-import styles from '@/styles/pages/Content.module.css'
+import { posts } from '@/lib/linkedin'
+import Image from 'next/image'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import Logo from '@/components/site/Logo'
+import { BrandIcon } from '@/components/site/Icons'
+import { SectionHead } from '@/components/media/PageHero'
+import { ArticleCard, PostCard, VideoCard } from '@/components/media/Cards'
+import { getImpact } from '@/lib/projectImpact'
+import { anchor, fmtDate, readTime } from '@/lib/format'
+import styles from '@/styles/pages/Media.module.css'
 
 const fullName = profile.name.full
 
@@ -48,6 +55,7 @@ export default async function ArticlePage({ params }) {
   const video = videos.find((v) => v.project === a.project)
   const post = project && posts.find((p) => p.title.toLowerCase().includes(project.title.toLowerCase()))
   const more = articles.filter((x) => x.slug !== a.slug).slice(0, 3)
+  const metrics = project ? getImpact(project.slug) : []
 
   const crumbs = [
     { name: 'Home', href: '/' },
@@ -76,83 +84,117 @@ export default async function ArticlePage({ params }) {
           isPartOf: { '@id': `${SITE_URL}/#website` },
         }}
       />
+      <div className={styles.progress} aria-hidden="true" />
       <article>
-        <p className={styles.eyebrow}>{a.tags.slice(0, 3).join(' · ')}</p>
-        <h1 className={styles.h1}>{a.title}</h1>
-        <p className={styles.lead}>{a.subtitle}</p>
-        <p className={styles.timelineMeta}>
-          By <Link href="/about">{fullName}</Link> · {a.date}
-        </p>
-
-        {a.sections.map((s) => (
-          <section key={s.h}>
-            <h2 className={styles.h2}>{s.h}</h2>
-            <div className={styles.prose}>
-              {(s.p || []).map((t, i) => <p key={i}>{t}</p>)}
-              {s.list && <ul>{s.list.map((li) => <li key={li}>{li}</li>)}</ul>}
-              {s.after && <p>{s.after}</p>}
-            </div>
-          </section>
-        ))}
-
-        {a.faq && (
-          <section>
-            <h2 className={styles.h2}>Questions people ask</h2>
-            <JsonLd data={{
-              '@context': 'https://schema.org',
-              '@type': 'FAQPage',
-              mainEntity: a.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-            }} />
-            <div className={styles.prose}>
-              {a.faq.map((f) => (
-                <div key={f.q}>
-                  <h3>{f.q}</h3>
-                  <p>{f.a}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
+        <header className={styles.aHead}>
+          <ul className={styles.tagRow}>{a.tags.slice(0, 4).map((t) => <li key={t}>{t}</li>)}</ul>
+          <h1 className={styles.aTitle}>{a.title}</h1>
+          <p className={styles.aSub}>{a.subtitle}</p>
+          <div className={styles.byline}>
+            <Logo size={38} title="" />
+            <span>
+              <strong><Link href="/about">{fullName}</Link></strong>
+              <small>{fmtDate(a.date)} · {readTime(a)} min read</small>
+            </span>
+          </div>
+        </header>
 
         {project && (
-          <div className={styles.actions}>
-            <Link href={`/projects/${project.slug}`} className={styles.btn}>See the {project.title} project</Link>
-            <a href={project.link} target="_blank" rel="noopener noreferrer" className={`${styles.btn} ${styles.btnGhost}`}>Source on GitHub ↗</a>
+          <div className={styles.cover}>
+            <Image src={project.image} alt={`${project.title} screenshot`} fill priority sizes="(max-width: 1280px) 100vw, 1240px" quality={80} />
           </div>
         )}
-
-        {video && (
-          <section>
-            <h2 className={styles.h2}>Watch the demo</h2>
-            <JsonLd data={{
-              '@context': 'https://schema.org',
-              '@type': 'VideoObject',
-              name: video.title,
-              description: video.about,
-              thumbnailUrl: `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`,
-              embedUrl: `https://www.youtube.com/embed/${video.id}`,
-              url: `https://www.youtube.com/watch?v=${video.id}`,
-            }} />
-            <div className={styles.card}><YouTubeEmbed id={video.id} title={video.title} /></div>
-          </section>
+        {metrics.length > 0 && (
+          <dl className={styles.impact}>
+            {metrics.map((m) => <div key={m.label}><dt>{m.label}</dt><dd>{m.value}</dd></div>)}
+          </dl>
         )}
 
-        {post && (
-          <section className={styles.postCard}>
-            <h2 className={styles.h2}>Discussed on LinkedIn</h2>
-            <h3><a href={postUrl(post.urn)} target="_blank" rel="noopener noreferrer">{post.title}</a></h3>
-            <LinkedInEmbed urn={post.urn} title={post.title} h={post.h} />
-          </section>
-        )}
+        <div className={styles.layout}>
+          <nav className={styles.toc} aria-label="On this page">
+            <p>On this page</p>
+            {a.sections.map((s, i) => (
+              <a key={s.h} href={`#${anchor(s.h)}`}><span>{String(i + 1).padStart(2, '0')}</span>{s.h}</a>
+            ))}
+            {a.faq && <a href="#faq"><span>?</span>Questions people ask</a>}
+          </nav>
 
-        <section>
-          <h2 className={styles.h2}>More from the blog</h2>
-          <ul className={styles.prose}>
-            {more.map((x) => <li key={x.slug}><Link href={`/writing/${x.slug}`}>{x.title}</Link></li>)}
-            <li><Link href="/blog">Everything on the blog: articles, LinkedIn posts and videos</Link></li>
-          </ul>
-        </section>
+          <div className={styles.body}>
+            {a.sections.map((s, i) => (
+              <section key={s.h} id={anchor(s.h)}>
+                <h2><span>{String(i + 1).padStart(2, '0')}</span>{s.h}</h2>
+                {(s.p || []).map((t, j) => <p key={j}>{t}</p>)}
+                {s.list && <ul>{s.list.map((li) => <li key={li}>{li}</li>)}</ul>}
+                {s.after && <p>{s.after}</p>}
+              </section>
+            ))}
+
+            {a.faq && (
+              <section id="faq">
+                <h2><span>?</span>Questions people ask</h2>
+                <JsonLd data={{
+                  '@context': 'https://schema.org',
+                  '@type': 'FAQPage',
+                  mainEntity: a.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+                }} />
+                <div className={styles.faq}>
+                  {a.faq.map((f, i) => (
+                    <details key={f.q} open={i === 0}>
+                      <summary>{f.q}</summary>
+                      <p>{f.a}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {project && (
+              <div className={styles.cta}>
+                <div>
+                  <p>The project behind this article</p>
+                  <h2>{project.title}</h2>
+                </div>
+                <div className={styles.heroActions}>
+                  <Link href={`/projects/${project.slug}`} className={styles.btn}>Case study <ArrowRight size={16} aria-hidden="true" /></Link>
+                  <a href={project.link} target="_blank" rel="noopener noreferrer" className={styles.btnGhost}>
+                    <BrandIcon name="GitHub" size={16} colored={false} /> Source <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            )}
+
+            {(video || post) && (
+              <div className={styles.aside}>
+                <h2>Also on video and LinkedIn</h2>
+                {video && (
+                  <JsonLd data={{
+                    '@context': 'https://schema.org',
+                    '@type': 'VideoObject',
+                    name: video.title,
+                    description: video.about,
+                    thumbnailUrl: `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`,
+                    embedUrl: `https://www.youtube.com/embed/${video.id}`,
+                    url: `https://www.youtube.com/watch?v=${video.id}`,
+                  }} />
+                )}
+                <ul className={styles.grid2}>
+                  {video && <li><VideoCard v={video} /></li>}
+                  {post && <li><PostCard p={post} /></li>}
+                </ul>
+              </div>
+            )}
+          </div>
+        </div>
       </article>
+
+      <section>
+        <SectionHead n={1} label="Keep reading" title="More articles">
+          <Link href="/writing" className={styles.seeAll}>All articles <ArrowRight size={16} aria-hidden="true" /></Link>
+        </SectionHead>
+        <ul className={styles.grid}>
+          {more.map((x) => <li key={x.slug}><ArticleCard a={x} /></li>)}
+        </ul>
+      </section>
     </PageShell>
   )
 }

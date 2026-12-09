@@ -6,7 +6,12 @@ import { videos, CHANNEL_URL } from '@/lib/videos'
 import { getProject } from '@/lib/projects'
 import PageShell, { JsonLd, breadcrumbSchema } from '@/components/pages/PageShell'
 import { YouTubeEmbed } from '@/components/pages/Embeds'
-import styles from '@/styles/pages/Content.module.css'
+import PageHero, { SectionHead } from '@/components/media/PageHero'
+import { VideoCard } from '@/components/media/Cards'
+import { BrandIcon } from '@/components/site/Icons'
+import { totalMinutes } from '@/lib/format'
+import { ArrowRight, Film, Play } from 'lucide-react'
+import styles from '@/styles/pages/Media.module.css'
 
 const fullName = profile.name.full
 const title = 'Videos: Project Demos and Tutorials'
@@ -25,6 +30,11 @@ export const metadata = withSeo('/videos', {
     images: [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: `Videos by ${fullName}` }],
   },
 })
+
+const demos = videos.filter((v) => v.kind === 'demo')
+const tutorials = videos.filter((v) => v.kind === 'tutorial')
+const featured = demos[0]
+const featuredProject = featured.project && getProject(featured.project)
 
 const crumbs = [
   { name: 'Home', href: '/' },
@@ -59,55 +69,57 @@ export default function VideosPage() {
           },
         }}
       />
-      <h1 className={styles.h1}>Videos</h1>
-      <p className={styles.lead}>Project demos and tutorials from my YouTube channel.</p>
-      <div className={styles.actions}>
-        <a href={CHANNEL_URL} target="_blank" rel="me noopener noreferrer" className={styles.btn}>Visit the YouTube channel ↗</a>
-      </div>
+      <PageHero
+        eyebrow="YouTube channel"
+        icon={<Film aria-hidden="true" />}
+        title="Watch the builds"
+        lead="Demos of AI and hardware projects I built, and step-by-step tutorials for the tools I use every day."
+        actions={[
+          { href: CHANNEL_URL, label: 'Subscribe on YouTube', primary: true, external: true, icon: <BrandIcon name="YouTube" size={18} colored={false} /> },
+          { href: '/projects', label: 'See the projects' },
+        ]}
+        stats={[
+          { value: videos.length, label: 'Videos' },
+          { value: `${totalMinutes(videos.map((v) => v.length))} min`, label: 'Watch time' },
+          { value: demos.length, label: 'Project demos' },
+        ]}
+        visual={
+          <div className={styles.thumbs} aria-hidden="true">
+            {videos.slice(0, 3).map((v) => <img key={v.id} src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="eager" decoding="async" />)}
+            <span className={styles.playBadge}><Play size={28} fill="currentColor" /></span>
+          </div>
+        }
+      />
 
-      <section className={styles.prose}>
-        <p>
-          The channel has two kinds of video. Project demos walk through things I built: Pollumap V3, an AI air quality
-          dashboard for Chennai with 24-hour forecasts and healthy routing; Pollumap V2, my Smart India Hackathon 2025
-          demo for Delhi-NCR; and an Arduino calculator that teaches Von Neumann architecture through a Web Serial UI.
-          Tutorials cover practical setup: a full Linux Mint installation, and MongoDB from creating databases and
-          collections to CRUD operations on a sample books collection.
-        </p>
-        <p>
-          Each video plays here without leaving the page. Where a video belongs to a project, the card links to the
-          project page with the source code, architecture and results.
-        </p>
+      <section className={styles.spot} aria-label="Featured video">
+        <div className={styles.videoMedia}>
+          <YouTubeEmbed id={featured.id} title={featured.title} />
+        </div>
+        <div className={styles.spotBody}>
+          <p className={styles.kind}>Featured · {featured.length}</p>
+          <h2 className={styles.spotTitle}>{featured.title}</h2>
+          <p>{featured.about}</p>
+          {featuredProject && (
+            <Link href={`/projects/${featuredProject.slug}`} className={styles.chipLink}>
+              Case study: {featuredProject.title} <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          )}
+        </div>
       </section>
 
-      <h2 className={styles.h2}>Project demos</h2>
-      <VideoGrid list={videos.filter((v) => v.kind === 'demo')} />
-      <h2 className={styles.h2}>Tutorials</h2>
-      <VideoGrid list={videos.filter((v) => v.kind === 'tutorial')} />
-    </PageShell>
-  )
-}
+      <section>
+        <SectionHead n={1} label="Project demos" title="Things I built, running" />
+        <ul className={styles.grid}>
+          {demos.filter((v) => v.id !== featured.id).map((v) => <li key={v.id}><VideoCard v={v} /></li>)}
+        </ul>
+      </section>
 
-function VideoGrid({ list }) {
-  return (
-      <ul className={styles.grid}>
-        {list.map((v) => {
-          const project = v.project && getProject(v.project)
-          return (
-            <li key={v.id}>
-              <div className={styles.card}>
-                <YouTubeEmbed id={v.id} title={v.title} />
-                <div className={styles.cardBody}>
-                  <span className={styles.eyebrow}>{v.length}</span>
-                  <h2 className={styles.cardTitle}>
-                    <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer">{v.title}</a>
-                  </h2>
-                  <p className={styles.cardSub}>{v.about}</p>
-                  {project && <p className={styles.cardSub}><Link href={`/projects/${project.slug}`}>Read about {project.title}</Link></p>}
-                </div>
-              </div>
-            </li>
-          )
-        })}
-      </ul>
+      <section>
+        <SectionHead n={2} label="Tutorials" title="Set up your tools, step by step" />
+        <ul className={styles.grid}>
+          {tutorials.map((v) => <li key={v.id}><VideoCard v={v} /></li>)}
+        </ul>
+      </section>
+    </PageShell>
   )
 }

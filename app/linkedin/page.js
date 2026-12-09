@@ -3,8 +3,11 @@ import { SITE_URL } from '@/lib/siteConfig'
 import profile from '@/data/profile.json'
 import { posts, certifications, postUrl, PROFILE_URL, ACTIVITY_URL } from '@/lib/linkedin'
 import PageShell, { JsonLd, breadcrumbSchema } from '@/components/pages/PageShell'
-import { LinkedInEmbed } from '@/components/pages/Embeds'
-import styles from '@/styles/pages/Content.module.css'
+import PageHero, { SectionHead } from '@/components/media/PageHero'
+import { CertCard, PostCard } from '@/components/media/Cards'
+import { BrandIcon } from '@/components/site/Icons'
+import { fmtDate, year } from '@/lib/format'
+import styles from '@/styles/pages/Media.module.css'
 
 const fullName = profile.name.full
 const title = 'LinkedIn Posts, Hackathons and Certifications'
@@ -23,6 +26,14 @@ export const metadata = withSeo('/linkedin', {
     images: [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: `${fullName} on LinkedIn` }],
   },
 })
+
+const byYear = Object.groupBy(posts, (p) => year(p.date))
+const years = Object.keys(byYear).sort((a, b) => b - a)
+// Launches and wins first in the hero list.
+const highlights = posts.filter((p) => /scamshield|frontier|voteiq|rank|place|ibm z|council/i.test(p.title)).slice(0, 5)
+const certs = [...certifications].sort((a, b) => b.date.localeCompare(a.date))
+const issuers = Object.entries(Object.groupBy(certs, (c) => c.issuer.split(' — ')[0]))
+  .map(([k, v]) => [k, v.length]).sort((a, b) => b[1] - a[1])
 
 const crumbs = [
   { name: 'Home', href: '/' },
@@ -57,32 +68,52 @@ export default function LinkedInPage() {
           },
         }}
       />
-      <h1 className={styles.h1}>LinkedIn</h1>
-      <p className={styles.lead}>Project launches, hackathons, community sessions and certifications, each linked to the original post.</p>
-      <div className={styles.actions}>
-        <a href={PROFILE_URL} target="_blank" rel="me noopener noreferrer" className={styles.btn}>Profile on LinkedIn ↗</a>
-        <a href={ACTIVITY_URL} target="_blank" rel="noopener noreferrer" className={`${styles.btn} ${styles.btnGhost}`}>All activity ↗</a>
-      </div>
+      <PageHero
+        eyebrow="LinkedIn"
+        icon={<BrandIcon name="LinkedIn" size={16} colored={false} />}
+        title="Launches, wins and lessons"
+        lead="Project launches, hackathon results, community sessions I ran, and the certifications along the way. Each card opens the original post."
+        actions={[
+          { href: PROFILE_URL, label: 'Follow on LinkedIn', primary: true, external: true },
+          { href: ACTIVITY_URL, label: 'All activity', external: true },
+        ]}
+        stats={[
+          { value: posts.length, label: 'Posts' },
+          { value: certifications.length, label: 'Certifications' },
+          { value: years.length, label: 'Years active' },
+        ]}
+        visual={
+          <div className={styles.stackCard}>
+            {highlights.map((p, i) => (
+              <a key={p.urn} href={postUrl(p.urn)} target="_blank" rel="noopener noreferrer" className={styles.stackRow} style={{ '--i': i }}>
+                <span>{String(i + 1).padStart(2, '0')}</span><strong>{p.title}</strong><small>{fmtDate(p.date).slice(-8)}</small>
+              </a>
+            ))}
+          </div>
+        }
+      />
 
-      <h2 className={styles.h2}>Posts</h2>
-      <ol className={styles.timeline}>
-        {posts.map((p) => (
-          <li key={p.urn} className={styles.timelineItem}>
-            <h3><a href={postUrl(p.urn)} target="_blank" rel="noopener noreferrer">{p.title}</a></h3>
-            <p className={styles.timelineMeta}>{p.date}</p>
-            <LinkedInEmbed urn={p.urn} title={p.title} h={p.h} />
-          </li>
+      <section>
+        <SectionHead n={1} label="Posts" title="By year" />
+        {years.map((y) => (
+          <div key={y} className={styles.yearGroup}>
+            <p className={styles.year}>{y}<small>{byYear[y].length} posts</small></p>
+            <ul className={styles.grid2}>
+              {byYear[y].map((p) => <li key={p.urn}><PostCard p={p} /></li>)}
+            </ul>
+          </div>
         ))}
-      </ol>
+      </section>
 
-      <h2 className={styles.h2} id="certifications">Certifications and badges</h2>
-      <ul className={styles.prose}>
-        {certifications.map((c) => (
-          <li key={c.urn}>
-            <a href={postUrl(c.urn)} target="_blank" rel="noopener noreferrer">{c.name}</a>, {c.issuer} ({c.date.slice(0, 7)})
-          </li>
-        ))}
-      </ul>
+      <section id="certifications">
+        <SectionHead n={2} label="Certifications" title="Courses and badges" />
+        <ul className={styles.issuers}>
+          {issuers.map(([name, n]) => <li key={name}>{name}<b>{n}</b></li>)}
+        </ul>
+        <ul className={styles.certs}>
+          {certs.map((c) => <li key={c.urn}><CertCard c={c} /></li>)}
+        </ul>
+      </section>
     </PageShell>
   )
 }

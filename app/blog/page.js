@@ -1,15 +1,16 @@
 import { withSeo } from '@/lib/seo'
 import Link from 'next/link'
-import Image from 'next/image'
 import { SITE_URL } from '@/lib/siteConfig'
 import profile from '@/data/profile.json'
 import { articles } from '@/lib/articles'
 import { posts, postUrl, PROFILE_URL } from '@/lib/linkedin'
-import { videos, CHANNEL_URL } from '@/lib/videos'
-import { getProject } from '@/lib/projects'
+import { videos } from '@/lib/videos'
 import PageShell, { JsonLd, breadcrumbSchema } from '@/components/pages/PageShell'
-import { YouTubeEmbed, LinkedInEmbed } from '@/components/pages/Embeds'
-import styles from '@/styles/pages/Content.module.css'
+import PageHero, { SectionHead } from '@/components/media/PageHero'
+import { ArticleCard, PostCard, VideoCard } from '@/components/media/Cards'
+import { fmtDate } from '@/lib/format'
+import { ArrowRight, Newspaper } from 'lucide-react'
+import styles from '@/styles/pages/Media.module.css'
 
 const fullName = profile.name.full
 const title = 'Blog: AI Engineering Articles, LinkedIn Posts and Project Videos'
@@ -34,8 +35,9 @@ const crumbs = [
   { name: 'Blog', href: '/blog' },
 ]
 
+const latestArticles = [...articles].sort((a, b) => b.date.localeCompare(a.date))
 const latestPosts = posts.slice(0, 6)
-const latestVideos = videos.slice(0, 4)
+const latestVideos = videos.slice(0, 3)
 
 export default function BlogPage() {
   return (
@@ -78,80 +80,62 @@ export default function BlogPage() {
         }}
       />
 
-      <header className={styles.blogHero}>
-        <h1 className={styles.h1}>Blog</h1>
-        <p className={styles.lead}>My articles, LinkedIn posts and YouTube videos.</p>
-        <div className={styles.stats}>
-          <span className={styles.stat}>{articles.length} articles</span>
-          <span className={styles.stat}>{posts.length} LinkedIn posts</span>
-          <span className={styles.stat}>{videos.length} videos</span>
-        </div>
-      </header>
-
-      <div className={styles.sectionHead}>
-        <h2 className={styles.h2}>Articles</h2>
-        <Link href="/writing" className={styles.seeAll}>All articles →</Link>
-      </div>
-      <ul className={styles.grid}>
-        {articles.map((a) => {
-          const project = a.project && getProject(a.project)
-          return (
-            <li key={a.slug}>
-              <Link href={`/writing/${a.slug}`} className={styles.card}>
-                {project && (
-                  <div className={styles.cardImg}>
-                    <Image src={project.image} alt={project.title} fill sizes="(max-width: 767px) 100vw, 33vw" quality={75} />
-                  </div>
-                )}
-                <div className={styles.cardBody}>
-                  <span className={styles.eyebrow}>{a.date} · {a.tags.slice(0, 2).join(' · ')}</span>
-                  <h3 className={styles.cardTitle}>{a.title}</h3>
-                  <p className={styles.cardSub}>{a.description}</p>
-                </div>
+      <PageHero
+        dark
+        eyebrow="Blog"
+        icon={<Newspaper aria-hidden="true" />}
+        title="Everything I write and share"
+        lead="Long-form articles, LinkedIn updates on launches and hackathons, and YouTube demos, in one place."
+        actions={[
+          { href: '/writing', label: 'Read articles', primary: true },
+          { href: PROFILE_URL, label: 'LinkedIn', external: true },
+        ]}
+        stats={[
+          { value: articles.length, label: 'Articles' },
+          { value: posts.length, label: 'LinkedIn posts' },
+          { value: videos.length, label: 'Videos' },
+        ]}
+        visual={
+          <div className={styles.stackCard}>
+            {[
+              ...latestArticles.slice(0, 2).map((a) => ({ k: 'Article', t: a.title, href: `/writing/${a.slug}`, d: fmtDate(a.date) })),
+              ...latestPosts.slice(0, 2).map((p) => ({ k: 'Post', t: p.title, href: '/linkedin', d: fmtDate(p.date) })),
+              ...latestVideos.slice(0, 1).map((v) => ({ k: 'Video', t: v.title, href: '/videos', d: v.length })),
+            ].map((r, i) => (
+              <Link key={r.t} href={r.href} className={styles.stackRow} style={{ '--i': i }}>
+                <span>{r.k.slice(0, 2)}</span><strong>{r.t}</strong><small>{r.d}</small>
               </Link>
-            </li>
-          )
-        })}
-      </ul>
+            ))}
+          </div>
+        }
+      />
 
-      <div className={styles.sectionHead}>
-        <h2 className={styles.h2}>From LinkedIn</h2>
-        <Link href="/linkedin" className={styles.seeAll}>All {posts.length} posts →</Link>
-      </div>
-      <ul className={styles.postGrid}>
-        {latestPosts.map((p) => (
-          <li key={p.urn} className={styles.postCard}>
-            <h3><a href={postUrl(p.urn)} target="_blank" rel="noopener noreferrer">{p.title}</a></h3>
-            <p className={styles.timelineMeta}>{p.date}</p>
-            <LinkedInEmbed urn={p.urn} title={p.title} h={p.h} />
-          </li>
-        ))}
-      </ul>
-      <div className={styles.actions}>
-        <a href={PROFILE_URL} target="_blank" rel="me noopener noreferrer" className={`${styles.btn} ${styles.btnGhost}`}>Follow on LinkedIn ↗</a>
-      </div>
+      <section>
+        <SectionHead n={1} label="Articles" title="Technical write-ups">
+          <Link href="/writing" className={styles.seeAll}>All articles <ArrowRight size={16} aria-hidden="true" /></Link>
+        </SectionHead>
+        <ul className={styles.grid}>
+          {latestArticles.slice(0, 3).map((a) => <li key={a.slug}><ArticleCard a={a} /></li>)}
+        </ul>
+      </section>
 
-      <div className={styles.sectionHead}>
-        <h2 className={styles.h2}>Videos</h2>
-        <Link href="/videos" className={styles.seeAll}>All {videos.length} videos →</Link>
-      </div>
-      <ul className={styles.grid}>
-        {latestVideos.map((v) => (
-          <li key={v.id}>
-            <div className={styles.card}>
-              <YouTubeEmbed id={v.id} title={v.title} />
-              <div className={styles.cardBody}>
-                <span className={styles.eyebrow}>{v.length}</span>
-                <h3 className={styles.cardTitle}>{v.title}</h3>
-                <p className={styles.cardSub}>{v.about}</p>
-              </div>
-            </div>
-          </li>
-        ))}
-      </ul>
-      <div className={styles.actions}>
-        <a href={CHANNEL_URL} target="_blank" rel="me noopener noreferrer" className={`${styles.btn} ${styles.btnGhost}`}>Subscribe on YouTube ↗</a>
-      </div>
+      <section>
+        <SectionHead n={2} label="LinkedIn" title="Launches, hackathons and talks">
+          <Link href="/linkedin" className={styles.seeAll}>All {posts.length} posts <ArrowRight size={16} aria-hidden="true" /></Link>
+        </SectionHead>
+        <ul className={styles.grid}>
+          {latestPosts.map((p) => <li key={p.urn}><PostCard p={p} /></li>)}
+        </ul>
+      </section>
+
+      <section>
+        <SectionHead n={3} label="Videos" title="Demos and tutorials">
+          <Link href="/videos" className={styles.seeAll}>All {videos.length} videos <ArrowRight size={16} aria-hidden="true" /></Link>
+        </SectionHead>
+        <ul className={styles.grid}>
+          {latestVideos.map((v) => <li key={v.id}><VideoCard v={v} /></li>)}
+        </ul>
+      </section>
     </PageShell>
   )
 }

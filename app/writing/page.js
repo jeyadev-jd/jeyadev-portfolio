@@ -4,7 +4,11 @@ import { SITE_URL } from '@/lib/siteConfig'
 import profile from '@/data/profile.json'
 import { articles } from '@/lib/articles'
 import PageShell, { JsonLd, breadcrumbSchema } from '@/components/pages/PageShell'
-import styles from '@/styles/pages/Content.module.css'
+import PageHero, { SectionHead } from '@/components/media/PageHero'
+import { ArticleCard } from '@/components/media/Cards'
+import { readTime } from '@/lib/format'
+import { PenLine } from 'lucide-react'
+import styles from '@/styles/pages/Media.module.css'
 
 const fullName = profile.name.full
 const title = 'Writing: AI, RAG, NLP and Machine Learning Projects'
@@ -23,6 +27,10 @@ export const metadata = withSeo('/writing', {
     images: [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: `Writing by ${fullName}` }],
   },
 })
+
+const byDate = [...articles].sort((a, b) => b.date.localeCompare(a.date))
+const latest = byDate[0]
+const rest = byDate.slice(1)
 
 const crumbs = [
   { name: 'Home', href: '/' },
@@ -43,21 +51,41 @@ export default function WritingPage() {
           blogPost: articles.map((a) => ({ '@type': 'BlogPosting', headline: a.title, url: `${SITE_URL}/writing/${a.slug}` })),
         }}
       />
-      <h1 className={styles.h1}>Writing</h1>
-      <p className={styles.lead}>How my projects work, what I measured, and what I would do differently.</p>
-      <ul className={styles.grid}>
-        {articles.map((a) => (
-          <li key={a.slug}>
-            <Link href={`/writing/${a.slug}`} className={styles.card}>
-              <div className={styles.cardBody}>
-                <span className={styles.eyebrow}>{a.tags.slice(0, 3).join(' · ')}</span>
-                <h2 className={styles.cardTitle}>{a.title}</h2>
-                <p className={styles.cardSub}>{a.description}</p>
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <PageHero
+        eyebrow="Articles"
+        icon={<PenLine aria-hidden="true" />}
+        title="Notes from the build"
+        lead="How my projects work, what I measured, and what I would do differently. Every number comes from the source repository."
+        actions={[
+          { href: `/writing/${latest.slug}`, label: 'Read the latest', primary: true },
+          { href: '/blog', label: 'Blog hub' },
+        ]}
+        stats={[
+          { value: articles.length, label: 'Articles' },
+          { value: `${articles.reduce((n, a) => n + readTime(a), 0)} min`, label: 'Total reading' },
+          { value: new Set(articles.flatMap((a) => a.tags)).size, label: 'Topics' },
+        ]}
+        visual={
+          <div className={styles.stackCard}>
+            {articles.slice(0, 5).map((a, i) => (
+              <Link key={a.slug} href={`/writing/${a.slug}`} className={styles.stackRow} style={{ '--i': i }}>
+                <span>{String(i + 1).padStart(2, '0')}</span><strong>{a.title}</strong><small>{readTime(a)} min</small>
+              </Link>
+            ))}
+          </div>
+        }
+      />
+
+      <div className={styles.featured}>
+        <ArticleCard a={latest} featured headingLevel={2} />
+      </div>
+
+      <section>
+        <SectionHead n={1} label="All articles" title="RAG, NLP, forecasting and full-stack" />
+        <ul className={styles.grid}>
+          {rest.map((a) => <li key={a.slug}><ArticleCard a={a} /></li>)}
+        </ul>
+      </section>
     </PageShell>
   )
 }
