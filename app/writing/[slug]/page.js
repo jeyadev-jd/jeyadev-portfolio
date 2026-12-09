@@ -106,7 +106,7 @@ export default async function ArticlePage({ params }) {
 
         {project && (
           <div className={styles.cover}>
-            <Image src={project.image} alt={`${project.title} screenshot`} fill priority sizes="(max-width: 1280px) 100vw, 1240px" quality={80} />
+            <Image src={project.image} alt={`${project.title}: ${project.subtitle}, screenshot`} fill priority sizes="(max-width: 1280px) 100vw, 1240px" quality={80} />
           </div>
         )}
         {metrics.length > 0 && (

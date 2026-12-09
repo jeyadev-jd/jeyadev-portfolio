@@ -60,7 +60,7 @@ export default function AboutPage() {
         </div>
         <div className={a.heroText}>
           <p className={styles.eyebrow}>About</p>
-          <h1 className={a.title}>I build AI that leaves the notebook.</h1>
+          <h1 className={a.title}><span className="h1-kicker">About Jeyadev R, AI/ML engineer</span>I build AI that leaves the notebook.</h1>
           <p className={a.lead}>
             {fullName} · {profile.roles.short} and full-stack developer in {profile.location.based}. {profile.education.degree} student who learns by shipping.
           </p>
@@ -99,7 +99,7 @@ export default function AboutPage() {
         <ol className={a.exp}>
           {profile.experience.map((e) => (
             <li key={e.id}>
-              <div className={a.logo}>{e.logo ? <Image src={e.logo} alt="" width={48} height={48} /> : <Briefcase size={20} aria-hidden="true" />}</div>
+              <div className={a.logo}>{e.logo ? <Image src={e.logo} alt={`${e.company} logo`} width={48} height={48} /> : <Briefcase size={20} aria-hidden="true" />}</div>
               <div>
                 <p className={a.when}>{e.period}{e.periodEnd ? ` to ${e.periodEnd}` : ''} · {e.type}</p>
                 <h3>{e.role}</h3>

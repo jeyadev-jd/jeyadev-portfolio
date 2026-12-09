@@ -4,12 +4,12 @@ import styles from '@/styles/pages/Media.module.css'
 
 // Opening card for inner pages: label, title, lead, numbers, buttons, and an
 // optional visual on the right.
-export default function PageHero({ eyebrow, icon, title, lead, stats = [], actions = [], visual, dark = false }) {
+export default function PageHero({ eyebrow, icon, kicker, title, lead, stats = [], actions = [], visual, dark = false }) {
   return (
     <header className={styles.hero} data-dark={dark || undefined}>
       <div className={styles.heroText}>
         <p className={styles.heroEyebrow}>{icon}<span>{eyebrow}</span></p>
-        <h1 className={styles.heroTitle}>{title}</h1>
+        <h1 className={styles.heroTitle}>{kicker && <span className="h1-kicker">{kicker}</span>}{title}</h1>
         {lead && <p className={styles.heroLead}>{lead}</p>}
         {actions.length > 0 && (
           <div className={styles.heroActions}>

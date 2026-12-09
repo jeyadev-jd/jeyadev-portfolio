@@ -99,8 +99,7 @@ export default async function ProjectPage({ params }) {
         <header className={d.top}>
           <div className={d.intro}>
             <p className={d.chip}>{p.type}</p>
-            <h1 className={d.title}>{p.title}</h1>
-            <p className={d.sub}>{p.subtitle}</p>
+            <h1 className={d.title}>{p.title}<span className={d.sub}>{p.subtitle}</span></h1>
             <p className={d.desc}>{p.desc}</p>
             <div className={d.actions}>
               <a href={p.link} target="_blank" rel="noopener noreferrer" className={d.btn}>

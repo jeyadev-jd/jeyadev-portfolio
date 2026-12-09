@@ -14,7 +14,7 @@ export function ArticleCard({ a, featured = false, headingLevel = 3 }) {
     <Link href={`/writing/${a.slug}`} className={styles.article} data-featured={featured || undefined}>
       {project && (
         <div className={styles.articleImg}>
-          <Image src={project.image} alt="" fill sizes={featured ? '(max-width: 900px) 100vw, 55vw' : '(max-width: 640px) 100vw, 33vw'} quality={75} />
+          <Image src={project.image} alt={`${project.title}: ${project.subtitle}, screenshot`} fill sizes={featured ? '(max-width: 900px) 100vw, 55vw' : '(max-width: 640px) 100vw, 33vw'} quality={75} />
           <span className={styles.articleProject}>{project.title}</span>
         </div>
       )}

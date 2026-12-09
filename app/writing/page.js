@@ -54,6 +54,7 @@ export default function WritingPage() {
       <PageHero
         eyebrow="Articles"
         icon={<PenLine aria-hidden="true" />}
+        kicker="AI and machine learning articles by Jeyadev R"
         title="Notes from the build"
         lead="How my projects work, what I measured, and what I would do differently. Every number comes from the source repository."
         actions={[

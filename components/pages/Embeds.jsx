@@ -18,7 +18,7 @@ export function YouTubeEmbed({ id, title }) {
         />
       ) : (
         <button type="button" className={styles.embedFacade} onClick={() => setOn(true)} aria-label={`Play video: ${title}`}>
-          <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" />
+          <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt={`${title} (video thumbnail)`} loading="lazy" decoding="async" />
           <span className={styles.playBtn} aria-hidden>▶</span>
         </button>
       )}

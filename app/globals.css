@@ -96,3 +96,12 @@ a, button { touch-action: manipulation; }
 main > section ~ section { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 /* Room for the bottom dock is kept inside the footer (see SiteFooter.module.css),
    so the dark footer runs to the very bottom of the screen on phones. */
+
+/* Small keyword line inside an H1, above the big headline: search engines read
+   the whole H1 ("AI & ML Articles by Jeyadev R: Notes from the build"), people see a label. */
+.h1-kicker {
+  display: block; margin-bottom: .55em;
+  font-family: var(--font-sans); font-size: clamp(.82rem, 1.1vw, .95rem); font-weight: 600;
+  letter-spacing: .01em; line-height: 1.4; color: var(--ink-mute);
+}
+[data-dark] .h1-kicker { color: rgba(255,255,255,.55); }

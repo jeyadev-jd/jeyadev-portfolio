@@ -71,6 +71,7 @@ export default function LinkedInPage() {
       <PageHero
         eyebrow="LinkedIn"
         icon={<BrandIcon name="LinkedIn" size={16} colored={false} />}
+        kicker="Jeyadev R on LinkedIn: posts and certifications"
         title="Launches, wins and lessons"
         lead="Project launches, hackathon results, community sessions I ran, and the certifications along the way. Each card opens the original post."
         actions={[

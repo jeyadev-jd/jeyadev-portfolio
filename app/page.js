@@ -104,6 +104,7 @@ export default function Home() {
                 {profile.available ? 'Available for internships & projects' : 'Currently booked'}
               </p>
               <h1 id="hero-title" className={styles.heroTitle}>
+                <span className="h1-kicker">Jeyadev R, Chennai</span>
                 <span className={styles.line}><span className={styles.word}>AI Engineer</span></span>
                 <span className={styles.line}><span className={`${styles.word} ${styles.mute}`}>& Full-Stack</span></span>
                 <span className={styles.line}><span className={`${styles.word} ${styles.mute}`}>Developer</span></span>
@@ -257,7 +258,7 @@ export default function Home() {
                 <li key={e.id} className="reveal">
                   <span className={styles.period}>{e.period}{e.periodEnd ? ` to ${e.periodEnd}` : ''}</span>
                   <div className={styles.expLogo}>
-                    {e.logo ? <Image src={e.logo} alt="" width={44} height={44} /> : <Briefcase size={20} aria-hidden="true" />}
+                    {e.logo ? <Image src={e.logo} alt={`${e.company} logo`} width={44} height={44} /> : <Briefcase size={20} aria-hidden="true" />}
                   </div>
                   <div>
                     <h3>{e.role}</h3>

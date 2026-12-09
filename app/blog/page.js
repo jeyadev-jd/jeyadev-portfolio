@@ -84,6 +84,7 @@ export default function BlogPage() {
         dark
         eyebrow="Blog"
         icon={<Newspaper aria-hidden="true" />}
+        kicker="Blog of Jeyadev R, AI engineer"
         title="Everything I write and share"
         lead="Long-form articles, LinkedIn updates on launches and hackathons, and YouTube demos, in one place."
         actions={[

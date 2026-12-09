@@ -72,6 +72,7 @@ export default function VideosPage() {
       <PageHero
         eyebrow="YouTube channel"
         icon={<Film aria-hidden="true" />}
+        kicker="AI project demos and coding tutorials"
         title="Watch the builds"
         lead="Demos of AI and hardware projects I built, and step-by-step tutorials for the tools I use every day."
         actions={[

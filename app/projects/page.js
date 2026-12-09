@@ -73,7 +73,7 @@ export default function ProjectsPage() {
 
       <header className={ps.head}>
         <p className={styles.eyebrow}>Portfolio · {projects.length} projects</p>
-        <h1 className={styles.h1}>Projects that ship, with numbers to back them</h1>
+        <h1 className={styles.h1}><span className="h1-kicker">AI, machine learning and full-stack projects</span>Projects that ship, with numbers to back them</h1>
         <p className={styles.lead}>
           Machine learning, computer vision, RAG and full-stack apps. Every project links to its source, and every number
           below comes from the project itself.
