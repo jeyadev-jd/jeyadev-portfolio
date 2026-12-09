@@ -111,14 +111,14 @@ export default function HirePage() {
       <h2 className={styles.h2}>AI and machine learning work</h2>
       <ul className={hs.grid}>
         {aiProjects.map((p) => (
-          <li key={p.id}><ProjectCard p={p} metric={getImpact(p.slug)[0]} /></li>
+          <li key={p.id}><ProjectCard p={p} metric={getImpact(p.slug)[0]} compact /></li>
         ))}
       </ul>
 
       <h2 className={styles.h2}>Full-stack work</h2>
       <ul className={hs.grid}>
         {fullStackProjects.map((p) => (
-          <li key={p.id}><ProjectCard p={p} metric={getImpact(p.slug)[0]} /></li>
+          <li key={p.id}><ProjectCard p={p} metric={getImpact(p.slug)[0]} compact /></li>
         ))}
       </ul>
 

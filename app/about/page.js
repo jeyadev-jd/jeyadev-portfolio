@@ -153,7 +153,7 @@ export default function AboutPage() {
       <section aria-labelledby="selected">
         <h2 id="selected" className={styles.h2}>Selected projects</h2>
         <ul className={a.projects}>
-          {featured.map((p) => <li key={p.slug}><ProjectCard p={p} metric={getImpact(p.slug)[0]} /></li>)}
+          {featured.map((p) => <li key={p.slug}><ProjectCard p={p} metric={getImpact(p.slug)[0]} compact /></li>)}
         </ul>
       </section>
     </PageShell>

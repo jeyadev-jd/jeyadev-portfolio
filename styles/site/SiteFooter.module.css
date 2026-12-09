@@ -28,3 +28,12 @@
 .base { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--ink-mute); font-size: .82rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .base a:hover { color: var(--ink); }
 @media (max-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } .brandCol { grid-column: 1 / -1; } }
+
+@media (max-width: 640px) {
+  .footer { margin-top: 4rem; padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
+  .cta { padding: 2.5rem 0 2rem; }
+  .big { font-size: clamp(2.8rem, 15vw, 4rem); gap: .7rem; }
+  .grid { gap: 1.6rem 1rem; padding: 2rem 0; }
+  .col > a { padding: .25rem 0; }
+  .base { flex-direction: column; gap: .5rem; }
+}

@@ -171,7 +171,7 @@ const personSchema = {
   ],
 };
 
-export const viewport = { themeColor: '#ffffff', colorScheme: 'light' };
+export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#ffffff', colorScheme: 'light' };
 
 export default function RootLayout({ children }) {
   return (

@@ -5,18 +5,18 @@ import { BrandIcon, hasIcon } from '@/components/site/Icons'
 import styles from '@/styles/projects/Projects.module.css'
 
 // One project tile. `metric` is the headline number, if the project has one.
-export default function ProjectCard({ p, metric, size = 'normal', priority = false }) {
+export default function ProjectCard({ p, metric, size = 'normal', priority = false, compact = false }) {
   const icons = p.tech.filter(hasIcon).slice(0, 4)
   const rest = p.tech.length - icons.length
   return (
-    <Link href={`/projects/${p.slug}`} className={styles.card} data-size={size}>
+    <Link href={`/projects/${p.slug}`} className={styles.card} data-size={size} data-compact={compact || undefined}>
       <div className={styles.media}>
         <Image
           src={p.image}
           alt={`${p.title}: ${p.subtitle}`}
           fill
           priority={priority}
-          sizes={size === 'wide' ? '(max-width: 900px) 100vw, 780px' : '(max-width: 900px) 100vw, 400px'}
+          sizes={size === 'wide' ? '(max-width: 1000px) 100vw, 780px' : compact ? '(max-width: 640px) 110px, (max-width: 1000px) 50vw, 400px' : '(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 400px'}
         />
         {metric && (
           <span className={styles.metric}>

@@ -87,3 +87,27 @@
 .focus li { padding: 1rem 1.1rem; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); color: var(--ink-mute); font-size: .85rem; }
 .focus strong { display: block; color: var(--ink); font-size: .98rem; font-weight: 600; margin-bottom: .2rem; }
 @media (max-width: 640px) { .focus { grid-template-columns: 1fr; } }
+
+@media (max-width: 640px) {
+  .hero { gap: 1.5rem; }
+  .portrait { max-width: 240px; border-radius: 24px; }
+  .title { font-size: clamp(2.3rem, 11vw, 2.9rem); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+  .stats dt { font-size: 1.9rem; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .btn, .btnGhost { justify-content: center; min-height: 48px; }
+  .split { padding: 2.2rem 0; margin-top: 2.5rem; }
+  .story .pull { font-size: 1.4rem; }
+  .exp { gap: 1.6rem; }
+  .exp > li { grid-template-columns: 44px 1fr; gap: .9rem; }
+  .logo { width: 44px; height: 44px; border-radius: 12px; }
+  .exp h3 { font-size: 1.2rem; }
+  .live a { padding: 1rem; gap: .7rem; }
+  .live strong { font-size: 1.1rem; }
+  .skills { grid-template-columns: 1fr 1fr; }
+  .skills li { padding: .75rem .8rem; font-size: .85rem; }
+}
+@media (hover: none) {
+  .live a:hover { background: var(--surface); color: inherit; transform: none; }
+  .live a:hover span { color: var(--ink-soft); }
+}

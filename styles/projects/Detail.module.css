@@ -88,3 +88,30 @@
   .pager, .moreGrid { grid-template-columns: 1fr; }
   .shot { aspect-ratio: 4 / 3; }
 }
+
+@media (max-width: 640px) {
+  .title { font-size: clamp(2.6rem, 13vw, 3.4rem); margin: .8rem 0 .6rem; }
+  .sub { font-size: 1.08rem; }
+  .desc { font-size: .97rem; line-height: 1.65; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .btn, .btnGhost { justify-content: center; min-height: 48px; padding: .8rem; }
+  .side { padding: 1.1rem; border-radius: 20px; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .side > div:nth-child(3), .side > div:nth-child(4) { grid-column: 1 / -1; }
+  .frame { border-radius: 18px; margin-top: 2rem; }
+  .chrome { padding: .55rem .7rem; }
+  .chrome span { font-size: .68rem; }
+  .impact { border-radius: 20px; padding: 1.4rem; }
+  .impact ul { grid-template-columns: 1fr 1fr; gap: 1.2rem 1rem; margin-top: 1rem; }
+  .impact strong { font-size: 2.1rem; }
+  .impact span { font-size: .8rem; }
+  .story { margin-top: 2.5rem; }
+  .step { padding: 1.5rem 0; }
+  .step p { font-size: 1rem; }
+  .pager { grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: 2.5rem; }
+  .pagerLink { padding: 1rem; border-radius: 18px; }
+  .pagerLink strong { font-size: 1.05rem; line-height: 1.2; }
+  .moreGrid { gap: .8rem; }
+}
+@media (hover: none) {
+  .pagerLink:hover { background: none; color: inherit; transform: none; }
+}

@@ -196,7 +196,7 @@ export default async function ProjectPage({ params }) {
           <h2 id="more-cat" className={styles.h2}>More {category(p.type)} projects</h2>
           <ul className={d.moreGrid}>
             {related.map((o) => (
-              <li key={o.id}><ProjectCard p={o} metric={getImpact(o.slug)[0]} /></li>
+              <li key={o.id}><ProjectCard p={o} metric={getImpact(o.slug)[0]} compact /></li>
             ))}
           </ul>
         </section>

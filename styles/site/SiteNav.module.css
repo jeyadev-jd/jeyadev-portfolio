@@ -68,3 +68,13 @@
   .sheetLink[aria-current='page'] { color: var(--ink-mute); }
 }
 @keyframes sheetIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 960px) {
+  .bar { padding-top: env(safe-area-inset-top); }
+  /* Solid bar: live blur behind a sticky header costs frames on phones. */
+  .bar[data-scrolled='true'], .bar[data-open='true'] { background: rgba(255,255,255,.97); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .inner { padding: .6rem var(--gutter); }
+  .mark svg { width: 38px; height: 38px; }
+  .word strong { font-size: 1rem; }
+  .sheet:not([hidden]) { padding-bottom: calc(3rem + env(safe-area-inset-bottom)); }
+}

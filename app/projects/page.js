@@ -43,7 +43,7 @@ const filterCategories = [...new Set(projects.map(group))]
 const items = projects.map((p) => ({
   slug: p.slug,
   category: group(p),
-  card: <ProjectCard p={p} metric={getImpact(p.slug)[0]} />,
+  card: <ProjectCard p={p} metric={getImpact(p.slug)[0]} compact />,
 }))
 
 export default function ProjectsPage() {
