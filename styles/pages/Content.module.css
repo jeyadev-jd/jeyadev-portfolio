@@ -1,0 +1,419 @@
+/* ─── Crawlable content pages (/about, /projects, /projects/[slug]) ─── */
+
+.page {
+  min-height: 100dvh;
+  background: var(--surface-amber);
+  color: var(--text-primary);
+  cursor: auto;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  background: color-mix(in srgb, var(--surface-amber) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(26, 8, 0, 0.08);
+}
+
+.brand {
+  font-family: var(--font-baloo), sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+}
+
+.nav {
+  display: flex;
+  gap: clamp(0.9rem, 2.5vw, 1.75rem);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.nav a:hover,
+.brand:hover { color: var(--accent-hover); }
+
+.breadcrumbs {
+  padding: 1.25rem clamp(1rem, 4vw, 3rem) 0;
+  font-size: var(--text-small);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+.breadcrumbs li:not(:last-child)::after { content: '/'; margin-left: 0.5rem; opacity: 0.5; }
+.breadcrumbs a:hover { color: var(--accent-hover); }
+
+.content {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem) 4rem;
+}
+
+/* ─── Type ─── */
+.eyebrow {
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-hover);
+}
+
+.h1 {
+  font-family: var(--font-baloo), sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  line-height: 1.02;
+  margin: 0.4rem 0 0.75rem;
+  text-wrap: balance;
+}
+
+.h2 {
+  font-family: var(--font-baloo), sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  margin: 3rem 0 1rem;
+}
+
+.lead {
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 48rem;
+}
+
+.prose {
+  font-size: var(--text-body);
+  line-height: 1.75;
+  max-width: 48rem;
+}
+
+.prose p + p { margin-top: 1rem; }
+
+/* ─── Tags ─── */
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; list-style: none; padding: 0; }
+
+.tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: 9999px;
+  background: var(--surface-white);
+  border: 1px solid rgba(26, 8, 0, 0.1);
+}
+
+/* ─── Buttons ─── */
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 2rem; }
+@media (max-width: 767px) {
+  .actions .btn { flex: 1 1 100%; justify-content: center; text-align: center; }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.7rem 1.3rem;
+  border-radius: 9999px;
+  background: var(--text-primary);
+  color: var(--surface-white);
+  transition: background 0.2s;
+}
+
+.btn:hover { background: var(--accent-hover); }
+
+.btn.btnGhost {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid rgba(26, 8, 0, 0.25);
+}
+
+.btn.btnGhost:hover { background: var(--surface-white); }
+
+/* ─── Project grid ─── */
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0; list-style: none; padding: 0; }
+.filters a {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: 9999px;
+  background: var(--surface-white);
+  border: 1px solid rgba(26, 8, 0, 0.1);
+}
+.filters a:hover { border-color: var(--accent); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1.25rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--surface-white);
+  border: 1px solid rgba(26, 8, 0, 0.08);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(26, 8, 0, 0.12); }
+
+.cardImg { position: relative; aspect-ratio: 16 / 9; background: #f1e6d8; }
+.cardImg img { object-fit: cover; object-position: top center; }
+
+.cardBody { display: flex; flex-direction: column; gap: 0.35rem; padding: 1rem 1.1rem 1.2rem; flex: 1; }
+
+.cardTitle {
+  font-family: var(--font-baloo), sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  line-height: 1.15;
+}
+
+.cardSub { font-size: 0.85rem; color: var(--text-muted); }
+.cardDesc { font-size: 0.82rem; line-height: 1.55; margin-top: 0.25rem; }
+
+/* ─── Project detail ─── */
+.hero {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin-top: 2rem;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #f1e6d8;
+  box-shadow: 0 18px 48px rgba(26, 8, 0, 0.14);
+}
+
+.hero img { object-fit: cover; object-position: top center; }
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.fact {
+  padding: 1rem 1.1rem;
+  border-radius: 12px;
+  background: var(--surface-white);
+  border: 1px solid rgba(26, 8, 0, 0.08);
+}
+
+.fact dt {
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-hover);
+}
+.fact dd { margin: 0.35rem 0 0; font-weight: 600; font-size: 0.95rem; }
+
+/* ─── About ─── */
+.timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+
+.timelineItem {
+  padding: 1.1rem 1.25rem;
+  border-radius: 12px;
+  background: var(--surface-white);
+  border-left: 3px solid var(--accent);
+}
+
+.timelineItem h3 { font-weight: 700; font-size: 1.02rem; }
+.timelineMeta { font-size: 0.8rem; color: var(--text-muted); margin: 0.2rem 0 0.6rem; }
+
+.portrait {
+  position: relative;
+  width: clamp(8rem, 18vw, 11rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid var(--surface-white);
+  box-shadow: 0 10px 30px rgba(26, 8, 0, 0.15);
+}
+
+.portrait img { object-fit: cover; }
+
+.intro { display: flex; flex-wrap: wrap; gap: clamp(1.25rem, 4vw, 2.5rem); align-items: center; }
+.intro > div:last-child { flex: 1 1 22rem; }
+
+/* ─── Footer ─── */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.5rem clamp(1rem, 4vw, 3rem) 2rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-top: 1px solid rgba(26, 8, 0, 0.08);
+}
+
+.footer p { display: flex; flex-wrap: wrap; gap: 1rem; }
+.footer a:hover { color: var(--accent-hover); }
+
+/* ─── Phone: solid header (live blur repaints every scroll frame) and a one-row swipeable nav ─── */
+@media (max-width: 767px) {
+  .header {
+    padding: 0.6rem 1rem;
+    gap: 0.4rem;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--surface-amber);
+  }
+  .brand { font-size: 1rem; }
+  .nav {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 1.1rem;
+    padding-bottom: 2px;
+    white-space: nowrap;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { padding: 0.35rem 0; }
+}
+
+/* ─── Embeds (YouTube, LinkedIn): preview first, iframe on tap ─── */
+.embed16x9 {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  overflow: hidden;
+}
+.embed16x9 iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.embedFacade {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.embedFacade img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.playBtn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 3.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #ff0033;
+  color: #fff;
+  font-size: 1.1rem;
+  transition: transform 0.15s;
+}
+.embedFacade:hover .playBtn { transform: scale(1.08); }
+.embedPost { margin-top: 0.75rem; }
+.embedPost iframe {
+  display: block;
+  width: 100%;
+  max-width: 504px;
+  height: var(--h-d, 62rem);
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface-white);
+}
+.embedOpen {
+  margin-top: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  min-height: 44px;
+  border: 1px solid rgba(10, 102, 194, 0.35);
+  border-radius: 999px;
+  background: rgba(10, 102, 194, 0.06);
+  color: #0a66c2;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.liBadge {
+  display: inline-grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 4px;
+  background: #0a66c2;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+/* ─── Blog hub ─── */
+.blogHero {
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border-radius: 20px;
+  background: linear-gradient(135deg, #1a0800 0%, #3a1600 55%, var(--accent) 140%);
+  color: #fff;
+  margin-bottom: 2rem;
+}
+.blogHero .lead { color: rgba(255, 255, 255, 0.82); }
+.blogHero .h1 { color: #fff; }
+.stats { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.stat {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2.5rem 0 1rem;
+}
+.sectionHead .h2 { margin: 0; }
+.seeAll { font-weight: 600; color: var(--accent-hover); white-space: nowrap; }
+.postCard { padding: 0; }
+/* Posts are laid out at LinkedIn's 504px embed width, which their measured heights assume. */
+.postGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 504px), 1fr));
+  gap: 2rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.postCard h3 { margin: 0 0 0.25rem; font-size: 1.05rem; line-height: 1.3; }
+
+@media (max-width: 767px) {
+  .embedPost iframe { height: var(--h-m, 56rem); }
+  /* Use the card's full width so posts match the width their heights were measured at. */
+  .timelineItem .embedPost { margin: 0 -1.25rem; }
+  .timelineItem .embedPost .seeAll { margin-left: 1.25rem; }
+  .sectionHead { margin-top: 2rem; }
+}
+
+/* A cross-origin frame catches wheel and swipe scrolling (some phones even with
+   pointer-events: none), so a transparent page layer covers each post: posts are
+   view-only, the page always scrolls, and "Open on LinkedIn" sits under each post. */
+.embedPost { position: relative; max-width: 504px; }
+.embedPost iframe { pointer-events: none; }
+.embedPost::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 2rem;
+}
