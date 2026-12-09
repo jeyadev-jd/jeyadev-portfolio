@@ -176,11 +176,13 @@ export const viewport = { width: 'device-width', initialScale: 1, viewportFit: '
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${lora.variable}`}>
+    <html lang="en" className={`${inter.variable} ${lora.variable}`} suppressHydrationWarning>
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
       </head>
-      <body>
+      {/* Browser extensions (Grammarly, dark-mode, password managers) add attributes to
+          html/body before React loads; this only silences that one level. */}
+      <body suppressHydrationWarning>
         <ReactLenis root options={{ lerp: 0.09, anchors: { offset: -80 } }} />
         <a href="#main" className="skip">Skip to content</a>
         <div className="progress" aria-hidden="true" />

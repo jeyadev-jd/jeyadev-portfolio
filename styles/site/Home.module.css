@@ -371,3 +371,4 @@
   .workText h3, .workSub { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
   .workText .workLink { margin-top: auto; padding-top: .6rem; }
 }
+.contactLogo img { width: 100%; height: auto; }

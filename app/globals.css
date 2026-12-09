@@ -103,7 +103,5 @@ a, button { touch-action: manipulation; }
 }
 /* Sections below the fold skip rendering until scrolled near. */
 main > section ~ section { content-visibility: auto; contain-intrinsic-size: auto 900px; }
-@media (max-width: 960px) {
-  /* Room for the bottom dock. */
-  body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
-}
+/* Room for the bottom dock is kept inside the footer (see SiteFooter.module.css),
+   so the dark footer runs to the very bottom of the screen on phones. */
